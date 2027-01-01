@@ -70,11 +70,12 @@ h2.mano { font-size: clamp(4.2rem, 10vw, 9.5rem); }
 .pie { background: var(--tinta); color: #fff; } .pie .ancho { display: flex; flex-wrap: wrap; gap: 8px 26px; padding-block: 30px; align-items: center; } .pie strong { margin-right: auto; font-size: 1.2rem; letter-spacing: -.03em; } .pie a { padding: 8px 0; }
 .barra { display: none; }
 
+@media (max-width: 1100px) and (min-width: 761px) { .mesa [data-suma="cana"], .mesa [data-suma="gildas"] { display: none; } }
 @media (max-width: 1000px) and (min-width: 761px) { .grupo ul { grid-template-columns: 1fr; } .visita .ancho { grid-template-columns: 1fr 1fr; } .visita .ancho > :first-child { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
   body::before { background: linear-gradient(90deg, transparent calc(50% - 20px), #10204a0a 50%, #ffffffb0 calc(50% + 1px), transparent calc(50% + 16px)), repeating-linear-gradient(180deg, transparent 0 674px, #10204a0c 700px, #ffffffb0 701px, transparent 724px); }
   .cabecera nav a:not(:last-child) { display: none; }
-  .mesa { min-height: 0; height: max(640px, 92svh); padding-block: 0; } .mesa h1 { font-size: 35vw; } .mesa .di { font-size: 1.1rem; max-width: 17em; margin-inline: auto; } .plato { left: var(--mx); top: var(--my); width: var(--mt); } .boli { width: 46vw; } .cerco { width: 30vw; }
+  .mesa { min-height: 0; height: max(640px, 92svh); padding-block: 0; } .mesa h1 { font-size: min(35vw, 17svh); } .mesa .di { font-size: 1.1rem; max-width: 17em; margin-inline: auto; } .plato { left: var(--mx); top: var(--my); width: var(--mt); } .boli { width: 46vw; } .cerco { width: 30vw; }
   .mesa .plato.no-movil { display: none; }
   .pedido, .hoy .ancho, .reserva .ancho, .visita .ancho { grid-template-columns: minmax(0, 1fr); } .comanda { position: static; } .grupo ul { gap: 34px 16px; }
   .pl h3 { font-size: 1.15rem; } .pl .nom { flex-direction: column; gap: 2px; } .pl .pon { gap: 8px; } .pl .pon svg { max-width: 62px; height: 28px; } .pon .mas { padding: 0 12px; }
