@@ -7,7 +7,7 @@ import negocio from './negocio.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 ---
 <Base fuentes={[letra]} color="#ffd21f" {...Astro.props}>
-  <header class="cabecera" style={Astro.props.portada ? 'background:var(--ama)' : ''}><div class="ancho"><a class="marca" href={base}><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52 32 30 56 18" stroke="currentColor" stroke-width="11" stroke-linecap="round" fill="none" /><circle cx="32" cy="30" r="9.5" fill="#d42a1e" /></svg>Bisagra</a>
+  <header class="cabecera" style={Astro.props.portada ? 'background:var(--ama)' : ''}><div class="ancho"><a class="marca" href={base}><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 52 32 30 56 18" stroke="currentColor" stroke-width="11" stroke-linecap="round" fill="none" /><circle cx="32" cy="30" r="9.5" fill="#d42a1e" /></svg>{negocio.corto}</a>
     <nav aria-label="Principal"><a href={base + '#primera'}>La primera visita</a><a href={base + '#precios'}>Precios</a><a href={base + '#visita'}>Horario y dirección</a><a href={base + '#cita'}>Pedir cita</a></nav></div></header>
   <main id="contenido" tabindex="-1"><slot /></main>
   <footer class="pie"><div class="ancho"><strong>{negocio.nombre}</strong><a href={base + 'aviso-legal.html'}>Aviso legal</a><a href={base + 'privacidad.html'}>Privacidad</a><a href={base + 'cookies.html'}>Cookies</a><span>Web de <a href={negocio.autor.url}>{negocio.autor.nombre}</a></span></div></footer>

@@ -9,16 +9,19 @@
 ## 2. Montar la web
 
 ```bash
-npm run nuevo -- "Nombre del negocio"
-npm run dev -w nombre-del-negocio
+npm run nuevo -- "Nombre del negocio" --base quisquilla
+cd clientes/nombre-del-negocio
+npm run dev
 ```
+
+Sin `--base` parte de la plantilla base. Las demás están en [PLANTILLAS.md](PLANTILLAS.md). Dentro de la carpeta tienes `QUE-CAMBIAR.md`, con la lista exacta de esa plantilla.
 
 Edita en este orden:
 
 | Archivo | Qué cambia |
 |---|---|
 | `src/negocio.js` | Nombre, teléfono, dirección, horario, formulario y datos legales |
-| `src/contenido.js` | Textos y secciones. Una sección vacía no sale |
+| `src/contenido.js` (base) o `src/textos.js` y el archivo de datos (sectores) | Textos, productos y precios |
 | `src/styles/tema.css` | Colores, letra y espacios. Las primeras 15 líneas cambian casi todo |
 | `src/img/` | Fotos. Astro las convierte a WebP en varios tamaños |
 | `public/icono.svg` | Icono de la pestaña |
@@ -31,7 +34,7 @@ import barra from './img/barra.jpg';
 galeria: { titulo: 'El local', fotos: [{ src: barra, alt: 'Barra de zinc con seis taburetes' }] },
 ```
 
-Después crea la imagen que sale al compartir el enlace: `npm run og -w nombre-del-negocio`.
+Después crea la imagen que sale al compartir el enlace: `npm run og`.
 
 ## 3. Hacer que no parezca una plantilla
 
@@ -79,8 +82,8 @@ pago: [{ texto: 'Tarjeta al recoger', solo: 'recogida' }, 'Bizum'],
 ## 5. Revisar
 
 ```bash
-npm run build -w nombre-del-negocio
-npm run revisar -w nombre-del-negocio
+npm run build
+npm run revisar
 ```
 
 `revisar` avisa de datos de ejemplo, textos legales sin rellenar, enlaces rotos, imágenes sin descripción y fotos pesadas. Si dice **Impide publicar**, no publiques. Con `estado: 'real'`, lo que antes era un aviso pasa a ser un error.

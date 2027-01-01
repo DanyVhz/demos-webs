@@ -1,10 +1,10 @@
-// Panes, precios y horas a las que salen del horno. Sin DOM, para poder probarlo.
+// Panes, precios y horas a las que salen del horno. `id` es el nombre de la foto en src/img/ y `foto`, su descripción. Sin DOM, para poder probarlo.
 import { tramosDe, enZona, DIAS } from './nucleo/horario.js';
 export const panes = [
-  { id: 'hogaza', nombre: 'Hogaza', texto: 'Trigo y masa madre. Corteza gruesa y miga abierta.', peso: '900 g', precio: 5.2, sale: ['8:00'], alergenos: 'gluten' },
-  { id: 'barra', nombre: 'Barra rústica', texto: 'Para hoy. Cruje al partirla y no llega a la noche.', peso: '350 g', precio: 1.6, sale: ['12:30', '18:00'], alergenos: 'gluten' },
-  { id: 'avena', nombre: 'Pan de avena', texto: 'Integral, tierno y con copos tostados por fuera.', peso: '600 g', precio: 4.4, sale: ['11:00'], alergenos: 'gluten' },
-  { id: 'cruasan', nombre: 'Cruasán', texto: 'De mantequilla, hojaldrado dos días antes.', peso: 'la unidad', precio: 2.1, sale: ['8:00', '10:00'], alergenos: 'gluten, lácteos y huevo' },
+  { id: 'hogaza', foto: 'Hogaza con la corteza abierta y enharinada', nombre: 'Hogaza', texto: 'Trigo y masa madre. Corteza gruesa y miga abierta.', peso: '900 g', precio: 5.2, sale: ['8:00'], alergenos: 'gluten' },
+  { id: 'barra', foto: 'Barra de pan rústica con espigas de trigo', nombre: 'Barra rústica', texto: 'Para hoy. Cruje al partirla y no llega a la noche.', peso: '350 g', precio: 1.6, sale: ['12:30', '18:00'], alergenos: 'gluten' },
+  { id: 'avena', foto: 'Pan redondo cubierto de copos de avena', nombre: 'Pan de avena', texto: 'Integral, tierno y con copos tostados por fuera.', peso: '600 g', precio: 4.4, sale: ['11:00'], alergenos: 'gluten' },
+  { id: 'cruasan', foto: 'Cruasán dorado con las capas de hojaldre marcadas', nombre: 'Cruasán', texto: 'De mantequilla, hojaldrado dos días antes.', peso: 'la unidad', precio: 2.1, sale: ['8:00', '10:00'], alergenos: 'gluten, lácteos y huevo' },
 ];
 export const LIMITE = '19:00'; // hasta esta hora se encarga para mañana
 const min = (h) => { const [a, b] = h.split(':'); return a * 60 + +b; };

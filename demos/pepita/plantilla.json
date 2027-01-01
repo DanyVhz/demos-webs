@@ -1,0 +1,29 @@
+{
+  "titulo": "Pepita",
+  "para": "Montar una caja de 4 o 6, con dedicatoria, y encargarla",
+  "sectores": [
+    "cookies",
+    "bombones",
+    "donuts",
+    "cupcakes",
+    "jabones",
+    "velas"
+  ],
+  "datos": [
+    "src/caja.js",
+    "src/textos.js"
+  ],
+  "fotos": [
+    "src/img/clasica.webp",
+    "src/img/doble.webp",
+    "src/img/pistacho.webp",
+    "src/img/velvet.webp",
+    "src/img/limon.webp",
+    "src/img/caramelo.webp"
+  ],
+  "cambia": [
+    "`src/caja.js`: sabores, alérgenos, color de cada uno y precio de las cajas",
+    "`src/textos.js`: titular y frase de la tapa",
+    "`src/img/`: cada pieza desde arriba, sin fondo, cuadrada, en `.webp` de 640 px, con el nombre del `id`"
+  ]
+}

@@ -1,7 +1,7 @@
 // Panadería Greña es una demo: el negocio, la dirección y los precios son inventados.
 export default {
   estado: 'concepto', idioma: 'es',
-  nombre: 'Panadería Greña', tipo: 'Bakery',
+  nombre: 'Panadería Greña', corto: 'Greña', tipo: 'Bakery',
   lema: 'Encarga el pan de mañana',
   descripcion: 'Panadería de concepto. Mira qué sale del horno a cada hora, encarga tu pan y recógelo mañana sin esperar cola.',
   url: 'https://danyvhz.github.io/demos-webs/grena',

@@ -1,6 +1,6 @@
 # Kit de webs para clientes
 
-Todo lo necesario para hacer webs de negocios pequeños: una plantilla, seis demos para enseñar y los documentos para tratar con el cliente.
+Todo lo necesario para hacer webs de negocios pequeños: una plantilla base, seis plantillas por sector que también sirven de demo y los documentos para tratar con el cliente.
 
 | Carpeta | Qué es |
 |---|---|
@@ -11,7 +11,7 @@ Todo lo necesario para hacer webs de negocios pequeños: una plantilla, seis dem
 | `demos/grena` | Panadería. Encargas el pan según a qué hora sale del horno |
 | `demos/remolino` | Cafetería. Pones la leche, remueves la taza y pides para recoger |
 | `demos/pepita` | Pastelería. Llenas una caja de cookies, escribes la tapa y la encargas |
-| `clientes/` | Aquí aparece cada web nueva |
+| `clientes/` | Aquí aparece cada web nueva. No se sube a este repositorio |
 | `documentos/` | Cuestionario, propuesta y lista de entrega |
 
 ## Empezar
@@ -28,10 +28,15 @@ Se abre en `http://localhost:4321`. Para parar, `Ctrl + C`.
 ## Crear la web de un cliente
 
 ```bash
-npm run nuevo -- "Bar Manolo"
+npm run nuevo                                     # plantillas disponibles
+npm run nuevo -- "Bar Manolo" --base quisquilla   # crea clientes/bar-manolo
+cd clientes/bar-manolo
+npm run dev
 ```
 
-Crea `clientes/bar-manolo`. El proceso completo está en [GUIA.md](GUIA.md).
+Qué plantilla elegir y qué se cambia en cada una: [PLANTILLAS.md](PLANTILLAS.md). El proceso completo, del primer contacto a la entrega: [GUIA.md](GUIA.md).
+
+`clientes/` no se sube aquí. Cada web va a su propio repositorio privado.
 
 ## Ver las demos publicadas
 

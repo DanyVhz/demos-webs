@@ -1,0 +1,18 @@
+{
+  "titulo": "Base",
+  "para": "Cualquier negocio: servicios, tienda, preguntas y contacto",
+  "sectores": [
+    "taller",
+    "tienda pequeña",
+    "reformas",
+    "profesional autónomo"
+  ],
+  "datos": [
+    "src/contenido.js"
+  ],
+  "fotos": [],
+  "cambia": [
+    "`src/contenido.js`: textos, servicios y tienda",
+    "`src/styles/tema.css`: color y letra"
+  ]
+}

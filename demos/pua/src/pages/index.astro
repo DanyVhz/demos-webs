@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Pagina from '../Pagina.astro';
 import Formulario from '../nucleo/Formulario.astro';
 import negocio from '../negocio.js';
+import t from '../textos.js';
 import { agrupado } from '../nucleo/horario.js';
 import { servicios } from '../servicios.js';
 const fotos = import.meta.glob('../img/*.webp', { eager: true, import: 'default' });
@@ -12,12 +13,13 @@ const campos = [
   { id: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', autocomplete: 'tel', obligatorio: true },
   { id: 'notas', etiqueta: 'Algo que deba saber el barbero', tipo: 'textarea', filas: 2 },
 ];
+const tel = `tel:${negocio.telefono.replace(/\s/g, '')}`;
 ---
 <Pagina portada titulo={`${negocio.nombre}. ${negocio.lema}`}>
-  <section class="cita" id="cita" aria-labelledby="t-cita" data-agenda={JSON.stringify(negocio.horario)}>
-    <div class="cabecera"><div class="ancho"><a class="marca" href="#cita">Púa</a><nav aria-label="Principal"><a href="#trabajo">Servicios y precios</a><a href="#normas">Antes de venir</a><a href="#visita">Horario y dirección</a></nav></div></div>
+  <section class="cita" id="cita" aria-labelledby="t-cita" data-marca={negocio.corto} data-agenda={JSON.stringify(negocio.horario)}>
+    <div class="cabecera"><div class="ancho"><a class="marca" href="#cita">{negocio.corto}</a><nav aria-label="Principal"><a href="#trabajo">Servicios y precios</a><a href="#normas">Antes de venir</a><a href="#visita">Horario y dirección</a></nav></div></div>
     <div class="ancho arriba">
-      <h1 id="t-cita">Pide hora en el peine</h1>
+      <h1 id="t-cita">{t.titular}</h1>
       <div class="ops">
         <fieldset id="op-serv"><legend>Qué te hacemos</legend><div>{servicios.map((s, i) => <label class="op"><input type="radio" name="servicio" value={s.id} checked={i === 0} /><span>{s.nombre}, {s.precio} €</span></label>)}</div></fieldset>
         <fieldset id="op-dia"><legend>Qué día</legend><div></div></fieldset>
@@ -31,25 +33,21 @@ const campos = [
 
   <section class="trabajo" id="trabajo"><div class="ancho">
     <Image class="bote" src={foto('bote')} alt="Bote de cristal con líquido azul y tres peines dentro" widths={[420, 700, 1000]} sizes="(max-width: 760px) 92vw, 44vw" />
-    <div><h2>Recién salido del bote</h2><p style="margin-top:22px;max-width:34em;font-size:1.15rem">Cada peine, navaja y tijera pasa por el desinfectante entre un cliente y el siguiente.</p>
+    <div><h2>{t.trabajoTitulo}</h2><p style="margin-top:22px;max-width:34em;font-size:1.15rem">{t.trabajoTexto}</p>
       <ul class="serv">{servicios.map((s) => <li><Image src={foto(s.foto)} alt="" widths={[190, 380]} sizes="190px" /><div><h3>{s.nombre}</h3><p>{s.texto}</p></div><p class="p">{s.precio} €<small>{s.tramos * 30} min</small></p></li>)}</ul></div>
   </div></section>
 
-  <section class="normas" id="normas"><div class="ancho"><h2>Antes de venir</h2><ul>
-    <li><h3>Si llegas tarde</h3><p>Te esperamos diez minutos. Después, puede que solo dé tiempo a parte del servicio.</p></li>
-    <li><h3>Si no puedes venir</h3><p>Avísanos el día antes y la púa vuelve al peine para otra persona.</p></li>
-    <li><h3>Si no sabes qué corte quieres</h3><p>Trae una foto o ven sin nada. Lo hablamos delante del espejo antes de empezar.</p></li>
-  </ul></div></section>
+  <section class="normas" id="normas"><div class="ancho"><h2>{t.normasTitulo}</h2><ul>{t.normas.map((n) => <li><h3>{n.titulo}</h3><p>{n.texto}</p></li>)}</ul></div></section>
 
   <section class="pide" id="pide"><div class="ancho">
-    <div><h2>Guarda tu púa</h2><p class="tu"><span data-tu>Aún no has elegido hora.</span><br /><a href="#cita" data-cambia>Elegir en el peine</a></p></div>
-    <Formulario id="pedir" campos={campos} boton="Pedir cita" asunto="Cita en Barbería Púa"><input type="hidden" data-extra="Cita" /></Formulario>
+    <div><h2>{t.pideTitulo}</h2><p class="tu"><span data-tu>Aún no has elegido hora.</span><br /><a href="#cita" data-cambia>Elegir en el peine</a></p></div>
+    <Formulario id="pedir" campos={campos} boton="Pedir cita" asunto={`Cita en ${negocio.nombre}`}><input type="hidden" data-extra="Cita" /></Formulario>
   </div></section>
 
   <section class="visita" id="visita"><div class="ancho">
-    <div><h2>Nos vemos en el sillón</h2><p class="ya" data-horario={JSON.stringify(negocio.horario)}></p></div>
+    <div><h2>{t.visitaTitulo}</h2><p class="ya" data-horario={JSON.stringify(negocio.horario)}></p></div>
     <div><h3>Horario</h3><dl>{agrupado(negocio.horario.semana).map((g) => <Fragment><dt>{g.dias}</dt><dd>{g.tramos.length ? g.tramos.join(', ') : 'Cerrado'}</dd></Fragment>)}</dl></div>
-    <div><h3>Dirección</h3><p>{negocio.direccion.calle}<br />{negocio.direccion.cp} {negocio.direccion.ciudad}</p><p style="margin-top:14px"><a href="tel:+34600000000">{negocio.telefono}</a></p></div>
+    <div><h3>Dirección</h3><p>{negocio.direccion.calle}<br />{negocio.direccion.cp} {negocio.direccion.ciudad}</p><p style="margin-top:14px"><a href={tel}>{negocio.telefono}</a></p></div>
   </div></section>
 </Pagina>
 <script>import '../nucleo/movimiento.js'; import '../nucleo/horario.js'; import '../peine.js';</script>

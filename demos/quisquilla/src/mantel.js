@@ -50,7 +50,7 @@ for (const p of $$('.plato', mesa)) {
     if (!p.dataset.arrastrado && Math.hypot(dx, dy) < 7) return;
     p.dataset.arrastrado = '1'; p.style.zIndex = 5; x = s.x + dx; y = s.y + dy; giro += (e.clientX - s.ult) * .12; s.ult = e.clientX; pon();
   });
-  const suelta = () => { if (!s) return; s = null; p.style.zIndex = ''; if (p.dataset.arrastrado && /cana|vermu/.test(p.dataset.suma)) cerco(p); setTimeout(() => delete p.dataset.arrastrado, 0); };
+  const suelta = () => { if (!s) return; s = null; p.style.zIndex = ''; if (p.dataset.arrastrado && platos.find((q) => q.id === p.dataset.suma)?.vaso) cerco(p); setTimeout(() => delete p.dataset.arrastrado, 0); };
   p.addEventListener('pointerup', suelta); p.addEventListener('pointercancel', suelta);
 }
 function cerco(p) { // los vasos dejan marca donde estuvieron
@@ -77,8 +77,8 @@ addEventListener('resize', () => { boli.style.transform = reposo(); });
 /* ---------- Menú del día ---------- */
 const hoy = ((new Date(enZona(new Date(), 'Europe/Madrid').iso + 'T12:00Z').getUTCDay() + 6) % 7) + 1;
 const ver = (d) => { for (const b of $$('[data-dia]')) b.setAttribute('aria-pressed', String(b.dataset.dia === String(d))); for (const p of $$('[data-panel]')) p.hidden = p.dataset.panel !== String(d); };
-ver(menu.dias[hoy] ? hoy : Object.keys(menu.dias)[0]);
-$('.dias').addEventListener('click', (e) => { const b = e.target.closest('[data-dia]'); if (b) ver(b.dataset.dia); });
+if (menu) ver(menu.dias[hoy] ? hoy : Object.keys(menu.dias)[0]);
+$('.dias')?.addEventListener('click', (e) => { const b = e.target.closest('[data-dia]'); if (b) ver(b.dataset.dia); });
 
 /* ---------- Reserva: solo días y horas en los que abren ---------- */
 const f = $('#reservar'), horario = JSON.parse($('[data-horario]').dataset.horario), dia = f.elements.fecha, hora = f.elements.hora, todas = [...hora.options].slice(1).map((o) => o.value);

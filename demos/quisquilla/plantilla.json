@@ -1,0 +1,32 @@
+{
+  "titulo": "Quisquilla",
+  "para": "Carta con fotos, comanda y reserva de mesa",
+  "sectores": [
+    "bar",
+    "restaurante",
+    "taberna",
+    "heladería",
+    "hamburguesería"
+  ],
+  "datos": [
+    "src/carta.js",
+    "src/textos.js"
+  ],
+  "fotos": [
+    "src/img/bravas.webp",
+    "src/img/cana.webp",
+    "src/img/croquetas.webp",
+    "src/img/gildas.webp",
+    "src/img/padron.webp",
+    "src/img/pan.webp",
+    "src/img/quisquillas.webp",
+    "src/img/tarta.webp",
+    "src/img/tortilla.webp",
+    "src/img/vermu.webp"
+  ],
+  "cambia": [
+    "`src/carta.js`: platos, precios, alérgenos, menú del día, horas de reserva y qué platos salen en la mesa de la portada",
+    "`src/textos.js`: titular y textos",
+    "`src/img/`: cada plato, foto desde arriba, recortada sin fondo, en `.webp` de 1000 px o más, con el nombre del `id`"
+  ]
+}

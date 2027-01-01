@@ -28,11 +28,12 @@ function monta(cambio) {
   const r = svg.getBoundingClientRect(), W = r.width, H = r.height, largo = estrecho.matches ? H : W;
   g = { lomo: estrecho.matches ? Math.min(64, W * .17) : H * .3, L: estrecho.matches ? W * .8 : H * .68 };
   const borde = estrecho.matches ? 20 : 26, paso = (largo - borde * 2) / n, w = Math.min(paso * (estrecho.matches ? .74 : .6), 52);
+  peine.classList.toggle('apretado', !estrecho.matches && paso < 54); // jornadas largas: solo se rotulan las horas en punto
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.replaceChildren();
   const crea = (t, at) => { const e = document.createElementNS(NS, t); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
   P = v.map((x, i) => { const p = { a: borde + paso * i + (paso - w) / 2, w, L: g.L, d: 0, vel: 0, rota: !x.libre, k: .16 + ((i * 7) % 5) * .035 }; p.el = crea('path', { class: 'pua' + (p.rota ? ' rota' : '') }); return p; });
-  if (estrecho.matches) crea('rect', { class: 'lomo', x: -20, y: 0, width: g.lomo + 20, height: H, rx: 14 }); else { crea('rect', { class: 'lomo', x: 0, y: 0, width: W, height: g.lomo, rx: 16 }); const t = crea('text', { class: 'grab', x: 30, y: g.lomo * .5 + 11 }); t.textContent = 'PÚA'; }
-  horas.innerHTML = v.map((x, i) => { const c = estrecho.matches ? `left:${g.lomo}px;top:${borde + paso * i}px;width:${g.L}px;height:${paso}px` : `left:${borde + paso * i}px;top:${g.lomo}px;width:${paso}px;height:${g.L}px`; return `<label style="${c}" data-i="${i}"><input type="radio" name="hora" value="${i}"><span>${x.hora}</span></label>`; }).join('');
+  if (estrecho.matches) crea('rect', { class: 'lomo', x: -20, y: 0, width: g.lomo + 20, height: H, rx: 14 }); else { crea('rect', { class: 'lomo', x: 0, y: 0, width: W, height: g.lomo, rx: 16 }); const t = crea('text', { class: 'grab', x: 30, y: g.lomo * .5 + 11 }); t.textContent = raiz.dataset.marca.toUpperCase(); }
+  horas.innerHTML = v.map((x, i) => { const c = estrecho.matches ? `left:${g.lomo}px;top:${borde + paso * i}px;width:${g.L}px;height:${paso}px` : `left:${borde + paso * i}px;top:${g.lomo}px;width:${paso}px;height:${g.L}px`; return `<label style="${c}" data-i="${i}"${x.m % 60 ? ' data-media' : ''}><input type="radio" name="hora" value="${i}"><span>${x.hora}</span></label>`; }).join('');
   marca(); P.forEach((p) => p.el.setAttribute('d', pua(p)));
   if (cambio && !calma) P.forEach((p, i) => { p.vel = (i % 2 ? 1 : -1) * 5 - i * .1; }), despierta();
 }

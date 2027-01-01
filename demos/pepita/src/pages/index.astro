@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import Pagina from '../Pagina.astro';
 import Formulario from '../nucleo/Formulario.astro';
 import negocio from '../negocio.js';
+import t from '../textos.js';
 import { agrupado } from '../nucleo/horario.js';
 import { sabores, tamanos, euros } from '../caja.js';
 import caja6 from '../img/caja3x2.webp'; import caja4 from '../img/caja2x2.webp';
@@ -14,11 +15,12 @@ const campos = [
   { id: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', autocomplete: 'tel', obligatorio: true, ancho: 'medio' },
   { id: 'nota', etiqueta: 'Algo que debamos saber', tipo: 'textarea', filas: 2 },
 ];
+const tel = `tel:${negocio.telefono.replace(/\s/g, '')}`;
 ---
 <Pagina portada titulo={`${negocio.nombre}. ${negocio.lema}`}>
   <section class="monta" id="caja"><div class="ancho">
-    <div class="di"><h1>Llena la caja como te dé la gana</h1></div>
-    <div class="escena"><div class="caja" data-cookies={JSON.stringify(urls)}>
+    <div class="di"><h1>{t.titular}</h1></div>
+    <div class="escena"><div class="caja" data-marca={JSON.stringify([t.tapa, negocio.corto])} data-cookies={JSON.stringify(urls)}>
       <Image class="c6" src={caja6} alt="" widths={[600, 1100]} sizes="(max-width: 860px) 100vw, 50vw" loading="eager" fetchpriority="high" /><Image class="c4" src={caja4} alt="" widths={[600, 1100]} sizes="(max-width: 860px) 75vw, 38vw" loading="eager" />
       <div class="huecos" role="group" aria-label="Tu caja">{Array.from({ length: 6 }, (_, i) => <button class="hueco" type="button" disabled aria-label={`Hueco ${i + 1}, vacío`}></button>)}</div>
       <button class="tapa" type="button" tabindex="-1" aria-label="Abrir la caja"><small></small><b></b></button></div></div>
@@ -29,16 +31,16 @@ const campos = [
       <div class="ir"><button class="boton" type="button" data-anade>Añadir al pedido</button><button class="boton claro" type="button" data-sorpresa>Sorpréndeme</button></div><p class="hecho" role="status" data-hecho></p></div>
   </div></section>
 
-  <section class="rueda" id="sabores"><div class="ancho"><h2>Seis sabores, siempre los mismos</h2></div>
+  <section class="rueda" id="sabores"><div class="ancho"><h2>{t.saboresTitulo}</h2></div>
     {sabores.map((s) => <article class="fila" style={`--f:${s.fondo}`}><div class="ancho"><h3>{s.nombre}</h3><p class="t">{s.texto}<span><b>Lleva</b> {s.tiene.toLowerCase()}</span></p></div><div class="rod" aria-hidden="true"><Image src={foto(s.id)} alt="" widths={[420, 640]} sizes="25vw" /></div></article>)}</section>
 
   <section class="pide" id="pide"><div class="ancho"><div><h2>Tu pedido</h2><ul class="pedido" aria-live="polite"><li class="nada">Todavía no hay ninguna caja. <a href="#caja">Monta la primera</a>.</li></ul></div>
-    <Formulario id="pedir" campos={campos} boton="Encargar" asunto="Encargo para Pepita Cookies"><input type="hidden" data-extra="Cajas" /></Formulario></div></section>
+    <Formulario id="pedir" campos={campos} boton="Encargar" asunto={`Encargo para ${negocio.nombre}`}><input type="hidden" data-extra="Cajas" /></Formulario></div></section>
 
   <section class="visita" id="visita"><div class="ancho">
-    <div><h2>Ven por el olor</h2><p class="ya" data-horario={JSON.stringify(negocio.horario)}></p></div>
+    <div><h2>{t.visitaTitulo}</h2><p class="ya" data-horario={JSON.stringify(negocio.horario)}></p></div>
     <div><h3>Horario</h3><dl>{agrupado(negocio.horario.semana).map((g) => <Fragment><dt>{g.dias}</dt><dd>{g.tramos.join(', ') || 'Cerrado'}</dd></Fragment>)}</dl></div>
-    <div><h3>Dirección</h3><p>{negocio.direccion.calle}<br />{negocio.direccion.cp} {negocio.direccion.ciudad}</p><p style="margin-top:14px"><a href="tel:+34600000000">{negocio.telefono}</a></p></div>
+    <div><h3>Dirección</h3><p>{negocio.direccion.calle}<br />{negocio.direccion.cp} {negocio.direccion.ciudad}</p><p style="margin-top:14px"><a href={tel}>{negocio.telefono}</a></p></div>
   </div></section>
 </Pagina>
 <script>import '../nucleo/movimiento.js'; import '../nucleo/horario.js'; import '../montador.js';</script>

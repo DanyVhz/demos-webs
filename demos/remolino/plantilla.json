@@ -1,0 +1,25 @@
+{
+  "titulo": "Remolino",
+  "para": "Café a medida, pedido para recoger y venta de bolsas",
+  "sectores": [
+    "cafetería",
+    "tostador",
+    "tetería",
+    "zumos"
+  ],
+  "datos": [
+    "src/cafes.js",
+    "src/textos.js"
+  ],
+  "fotos": [
+    "src/img/arriba.jpg",
+    "src/img/mesa.jpg",
+    "src/img/bolsa.jpg",
+    "public/cafe.jpg"
+  ],
+  "cambia": [
+    "`src/cafes.js`: cafés, leches, moliendas y precios",
+    "`src/textos.js`: textos y descripción de las fotos",
+    "`src/img/arriba.jpg` y `public/cafe.jpg`: la taza desde arriba y el círculo del café recortado de esa misma foto. Si cambia la taza, ajusta su sitio en `.taza .liquido` de `tema.css`"
+  ]
+}

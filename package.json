@@ -4,8 +4,7 @@
   "type": "module",
   "workspaces": [
     "plantilla",
-    "demos/*",
-    "clientes/*"
+    "demos/*"
   ],
   "engines": {
     "node": ">=22.12"

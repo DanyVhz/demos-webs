@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { platos, menu, mesa, horas } from '../src/carta.js';
+const hay = (f) => assert.ok(fs.existsSync(new URL('../src/img/' + f, import.meta.url)), 'Falta la foto src/img/' + f);
+const unicos = (l) => assert.equal(new Set(l.map((x) => x.id)).size, l.length, 'Hay algún id repetido');
+const precio = (x) => assert.ok(typeof x.precio === 'number' && x.precio > 0, 'Precio mal escrito en ' + x.nombre);
+test('carta completa: id, precio, alérgenos y foto', () => { unicos(platos); for (const p of platos) { precio(p); assert.ok(Array.isArray(p.alergenos), 'Faltan alérgenos en ' + p.nombre); assert.ok(p.corto, 'Falta el nombre corto de ' + p.nombre); hay(p.id + '.webp'); } });
+test('en la mesa solo hay platos de la carta', () => mesa.forEach((m) => assert.ok(platos.some((p) => p.id === m.id), m.id + ' no está en la carta')));
+test('menú y horas bien escritos', () => { for (const [d, m] of Object.entries(menu?.dias || {})) { assert.ok(d >= 1 && d <= 7); assert.ok(m.primero && m.segundo && m.postre, 'Menú incompleto el día ' + d); } horas.forEach((h) => assert.match(h, /^\d{1,2}:\d\d$/)); });

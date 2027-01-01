@@ -2,7 +2,7 @@ import { sabores, tamanos, euros, mete, saca, faltan, cambia, sorpresa, resumen,
 import { memoria, barraPedido } from './nucleo/cesta.js';
 import { calma, listo } from './nucleo/movimiento.js';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
-const caja = $('.caja'), huecos = $$('.hueco'), tapa = $('.tapa'), urls = JSON.parse(caja.dataset.cookies), nombre = (id) => sabores.find((s) => s.id === id).nombre;
+const caja = $('.caja'), huecos = $$('.hueco'), tapa = $('.tapa'), urls = JSON.parse(caja.dataset.cookies), marca = JSON.parse(caja.dataset.marca), nombre = (id) => sabores.find((s) => s.id === id).nombre;
 const mem = memoria('pepita', limpia), guardado = mem.lee(), barra = barraPedido($('#pide'), { uno: 'caja', varios: 'cajas' });
 let c = guardado?.caja || Array(6).fill(null), pedido = guardado?.pedido || [], gsap = null, cierre = 0, cerrada = false;
 const falta = $('[data-falta]'), para = $('#para'), hecho = $('[data-hecho]');
@@ -13,7 +13,7 @@ function pinta(vacia = false) {
   falta.textContent = f === n ? (vacia ? 'Caja nueva, lista para llenar.' : 'Toca una cookie y cae en la caja.') : f ? `${f === 1 ? 'Te falta' : 'Te faltan'} ${f} para cerrarla.` : 'Caja completa. Toca la tapa para abrirla.';
   for (const b of $$('[data-sabor]')) b.setAttribute('aria-disabled', String(!f)); $('[name=tam][value="' + n + '"]').checked = true; rotula();
 }
-function rotula() { const t = para.value.trim(); tapa.children[0].textContent = t ? '' : 'Hecha por ti en'; tapa.children[1].textContent = t || 'Pepita'; mem.pon({ caja: c, para: para.value, pedido }); }
+function rotula() { const t = para.value.trim(); tapa.children[0].textContent = t ? '' : marca[0]; tapa.children[1].textContent = t || marca[1]; mem.pon({ caja: c, para: para.value, pedido }); }
 function cierra(si) {
   clearTimeout(cierre); if (si === cerrada) return; cerrada = si; tapa.tabIndex = si ? 0 : -1; tapa.style.pointerEvents = si ? 'auto' : 'none';
   if (gsap) { gsap.killTweensOf([tapa, caja]); if (si) { tapa.style.visibility = 'visible'; gsap.to(tapa, { rotationX: 0, duration: .75, ease: 'bounce.out', startAt: { rotationX: 96 }, onComplete: () => tapa.classList.add('cerrada') }); gsap.fromTo(caja, { y: 0 }, { y: 8, duration: .1, delay: .27, yoyo: true, repeat: 1 }); } else { tapa.classList.remove('cerrada'); gsap.to(tapa, { rotationX: 96, duration: .45, ease: 'power2.in', onComplete: () => { tapa.style.visibility = 'hidden'; } }); } }

@@ -1,0 +1,28 @@
+{
+  "titulo": "Greña",
+  "para": "Encargo para el día siguiente según la hora a la que sale cada producto",
+  "sectores": [
+    "panadería",
+    "obrador",
+    "pescadería",
+    "pollería",
+    "comida para llevar"
+  ],
+  "datos": [
+    "src/hornadas.js",
+    "src/textos.js"
+  ],
+  "fotos": [
+    "src/img/portada.jpg",
+    "src/img/hogaza.jpg",
+    "src/img/partida.jpg",
+    "src/img/barra.jpg",
+    "src/img/avena.jpg",
+    "src/img/cruasan.jpg"
+  ],
+  "cambia": [
+    "`src/hornadas.js`: productos, precio, alérgenos, horas de salida y hora límite del encargo",
+    "`src/textos.js`: textos y descripción de las fotos",
+    "`src/img/`: cada producto en horizontal (1600 px o más). `hogaza.jpg` y `partida.jpg` son el antes y el después del tajo: mismo encuadre y misma luz"
+  ]
+}

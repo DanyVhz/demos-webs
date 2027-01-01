@@ -1,0 +1,21 @@
+{
+  "titulo": "Bisagra",
+  "para": "Señalar una zona del cuerpo en un maniquí 3D y pedir cita",
+  "sectores": [
+    "fisioterapia",
+    "osteopatía",
+    "masajes",
+    "podología",
+    "entrenador personal"
+  ],
+  "datos": [
+    "src/zonas.js",
+    "src/textos.js"
+  ],
+  "fotos": [],
+  "cambia": [
+    "`src/zonas.js`: zonas, qué se pregunta, pasos de la visita y tarifas",
+    "`src/textos.js`: textos, dudas y señales de alarma. En salud, todo lo valida el profesional por escrito",
+    "`src/Pagina.astro`: el dibujo del logotipo"
+  ]
+}

@@ -1,7 +1,7 @@
 // Pepita Cookies es una demo: el negocio, la dirección y los precios son inventados.
 export default {
   estado: 'concepto', idioma: 'es',
-  nombre: 'Pepita Cookies', tipo: 'Bakery',
+  nombre: 'Pepita Cookies', corto: 'Pepita', tipo: 'Bakery',
   lema: 'Monta tu caja de cookies',
   descripcion: 'Obrador de cookies de concepto. Elige caja de cuatro o de seis, rellénala a tu gusto, escribe una dedicatoria y pídela.',
   url: 'https://danyvhz.github.io/demos-webs/pepita',

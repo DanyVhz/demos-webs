@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const { portada } = Astro.props;
 ---
 <Base fuentes={[ancha, letra]} color="#0862c4" {...Astro.props}>
-  {!portada && <header class="cabecera"><div class="ancho"><a class="marca" href={base}>Púa</a><nav aria-label="Principal"><a href={base + '#cita'}>Pedir cita</a></nav></div></header>}
+  {!portada && <header class="cabecera"><div class="ancho"><a class="marca" href={base}>{negocio.corto}</a><nav aria-label="Principal"><a href={base + '#cita'}>Pedir cita</a></nav></div></header>}
   <slot name="antes" />
   <main id="contenido" tabindex="-1"><slot /></main>
   <footer class="pie"><div class="ancho"><strong>{negocio.nombre}</strong><a href={base + 'aviso-legal.html'}>Aviso legal</a><a href={base + 'privacidad.html'}>Privacidad</a><a href={base + 'cookies.html'}>Cookies</a><span>Web de <a href={negocio.autor.url}>{negocio.autor.nombre}</a></span></div></footer>

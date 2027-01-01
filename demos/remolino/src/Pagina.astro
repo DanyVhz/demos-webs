@@ -9,7 +9,7 @@ import negocio from './negocio.js';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 ---
 <Base fuentes={[gira, letra]} color="#0f0c0a" {...Astro.props}>
-  <header class="cabecera"><div class="ancho"><a class="marca" href={base}>Remolino</a><nav aria-label="Principal"><a href={base + '#carta'}>Cafés</a><a href={base + '#bolsa'}>Para casa</a><a href={base + '#visita'}>Horario y dirección</a><a href={base + '#pide'}>Tu pedido<span data-cuenta></span></a></nav></div></header>
+  <header class="cabecera"><div class="ancho"><a class="marca" href={base}>{negocio.corto}</a><nav aria-label="Principal"><a href={base + '#carta'}>Cafés</a><a href={base + '#bolsa'}>Para casa</a><a href={base + '#visita'}>Horario y dirección</a><a href={base + '#pide'}>Tu pedido<span data-cuenta></span></a></nav></div></header>
   <main id="contenido" tabindex="-1" style={Astro.props.portada ? '' : 'padding-top:80px'}><slot /></main>
   <footer class="pie"><div class="ancho"><strong>{negocio.nombre}</strong><a href={base + 'aviso-legal.html'}>Aviso legal</a><a href={base + 'privacidad.html'}>Privacidad</a><a href={base + 'cookies.html'}>Cookies</a><span>Web de <a href={negocio.autor.url}>{negocio.autor.nombre}</a></span></div></footer>
 </Base>

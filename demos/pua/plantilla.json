@@ -1,0 +1,23 @@
+{
+  "titulo": "Púa",
+  "para": "Agenda de media en media hora para pedir cita",
+  "sectores": [
+    "barbería",
+    "peluquería",
+    "uñas",
+    "estética",
+    "tatuaje",
+    "veterinario",
+    "peluquería canina"
+  ],
+  "datos": [
+    "src/servicios.js",
+    "src/textos.js"
+  ],
+  "fotos": [],
+  "cambia": [
+    "`src/servicios.js`: servicios, precio y duración (1 tramo = 30 minutos). En `cogidas`, las horas ya dadas",
+    "`src/textos.js`: titular, normas y textos. El peine y la palabra «púa» son de barbería: en otro oficio hay que cambiar el dibujo en `src/peine.js`",
+    "`src/img/`: herramientas del oficio"
+  ]
+}

@@ -1,7 +1,7 @@
 // Bisagra Fisioterapia es una demo: la clínica, la dirección y los precios son inventados.
 export default {
   estado: 'concepto', idioma: 'es',
-  nombre: 'Bisagra Fisioterapia', tipo: 'MedicalBusiness',
+  nombre: 'Bisagra Fisioterapia', corto: 'Bisagra', tipo: 'MedicalBusiness',
   lema: 'Señala dónde te molesta',
   descripcion: 'Clínica de fisioterapia de concepto. Señala la zona en un maniquí de madera en 3D, mira cómo es la primera visita y pide cita con todo apuntado.',
   url: 'https://danyvhz.github.io/demos-webs/bisagra',

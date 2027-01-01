@@ -1,6 +1,7 @@
 // Repasa dist/ antes de publicar. Termina con error si algo impide entregar la web.
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import negocio from '../src/negocio.js';
 
 const fallos = [], avisos = [];
@@ -19,6 +20,14 @@ for (const k of ['titular', 'nif', 'domicilio', 'alojamiento']) if (!negocio.leg
 if (negocio.formulario.destino === 'demo') anota('El formulario está en modo demo: no envía nada.');
 if (negocio.formulario.destino === 'servicio' && !/^https:\/\//.test(negocio.formulario.url)) fallos.push('El formulario necesita una url https en formulario.url.');
 if (negocio.formulario.destino === 'whatsapp' && !/^\d{10,15}$/.test(negocio.whatsapp)) fallos.push('whatsapp debe llevar solo cifras, con prefijo de país.');
+
+// Restos de la plantilla de la que salió la web. base.json lo crea `npm run nuevo`.
+if (fs.existsSync('base.json')) {
+  const { huellas = {}, permitidas = [], horario } = JSON.parse(fs.readFileSync('base.json', 'utf8'));
+  const huella = (f) => createHash('sha1').update(fs.readFileSync(f)).digest('hex');
+  for (const [f, h] of Object.entries(huellas)) if (!permitidas.includes(f) && fs.existsSync(f) && huella(f) === h) anota(/img|public/.test(f) ? `${f} es la imagen de la plantilla. Pon la del cliente o, si vale tal cual, añádela a "permitidas" en base.json.` : `${f} está sin tocar: textos o precios de ejemplo.`);
+  if (horario && JSON.stringify(negocio.horario.semana) === horario) avisos.push('El horario es el de ejemplo. Confírmalo con el cliente.');
+}
 
 // Tienda: los errores de precio se pagan caros.
 const { default: contenido } = await import('../src/contenido.js').catch(() => ({ default: null })), tienda = contenido?.tienda;

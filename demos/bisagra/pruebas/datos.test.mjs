@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { zonas, pasos, precios } from '../src/zonas.js';
+const unicos = (l) => assert.equal(new Set(l.map((x) => x.id)).size, l.length, 'Hay algún id repetido');
+const precio = (x) => assert.ok(typeof x.precio === 'number' && x.precio > 0, 'Precio mal escrito en ' + x.nombre);
+const m = fs.readFileSync(new URL('../src/maniqui.js', import.meta.url), 'utf8');
+test('cada zona tiene su gesto en el maniquí', () => { unicos(zonas); zonas.forEach((z) => assert.match(m, new RegExp(`\\b${z.junta}: \\['`), 'El maniquí no tiene la articulación ' + z.junta)); });
+test('cada paso tiene su postura', () => pasos.forEach((p) => assert.match(m, new RegExp(`\\n  ${p.pose}: \\{`), 'No existe la postura ' + p.pose)));
+test('tarifas con precio', () => precios.forEach(precio));

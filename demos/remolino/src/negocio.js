@@ -1,7 +1,7 @@
 // Café Remolino es una demo: el negocio, la dirección y los precios son inventados.
 export default {
   estado: 'concepto', idioma: 'es',
-  nombre: 'Café Remolino', tipo: 'CafeOrCoffeeShop',
+  nombre: 'Café Remolino', corto: 'Remolino', tipo: 'CafeOrCoffeeShop',
   lema: 'Remueve tu café y pídelo',
   descripcion: 'Cafetería de concepto. Remueve la taza con el dedo, ponle la leche que quieras y pide ese café para recogerlo al pasar.',
   url: 'https://danyvhz.github.io/demos-webs/remolino',

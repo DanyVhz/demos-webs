@@ -1,7 +1,7 @@
 // Barbería Púa es una demo: el negocio, la dirección, los precios y los huecos son inventados.
 export default {
   estado: 'concepto', idioma: 'es',
-  nombre: 'Barbería Púa', tipo: 'HairSalon',
+  nombre: 'Barbería Púa', corto: 'Púa', tipo: 'HairSalon',
   lema: 'Cada púa del peine es una hora',
   descripcion: 'Barbería de concepto. La agenda es un peine: cada púa es una hora libre y las rotas ya están cogidas. Elige servicio, púa y pide cita.',
   url: 'https://danyvhz.github.io/demos-webs/pua',

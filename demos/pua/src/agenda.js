@@ -1,11 +1,14 @@
 // Agenda sin DOM. Aquí se decide qué púas están libres.
-// En una barbería real, `ocupadas` vendría de su calendario o de su programa de citas.
+// Con estado 'real' no se inventa nada: solo salen rotas las horas apuntadas en `cogidas` (servicios.js).
+import negocio from './negocio.js';
+import { cogidas } from './servicios.js';
 import { tramosDe, enZona, DIAS } from './nucleo/horario.js';
 export const aHora = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 const sumaDias = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 
 // Huecos de ejemplo, siempre iguales para la misma fecha.
-export function ocupadas(iso) {
+export function ocupadas(iso, real = negocio.estado === 'real') {
+  if (real) return new Set((cogidas[iso] || []).map((h) => { const [a, b] = h.split(':'); return a * 60 + Number(b); }));
   let s = [...iso].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
   const r = () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296), v = new Set();
   for (let m = 600; m < 1200; m += 30) if (r() < 0.36) v.add(m);

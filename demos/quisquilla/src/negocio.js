@@ -2,7 +2,7 @@
 export default {
   estado: 'concepto',
   idioma: 'es',
-  nombre: 'Taberna Quisquilla',
+  nombre: 'Taberna Quisquilla', corto: 'Quisquilla',
   tipo: 'Restaurant',
   lema: 'Pide en el mantel y reserva mesa',
   descripcion: 'Taberna de concepto. Elige tus platos, mira cómo el camarero apunta la comanda en el mantel de papel y reserva mesa con ella.',

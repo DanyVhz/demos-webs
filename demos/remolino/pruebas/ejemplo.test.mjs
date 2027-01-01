@@ -1,3 +1,4 @@
+// Pruebas con los datos de la demo. No pasan a las webs de clientes: allí mandan las de datos.test.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cafeDe, precioDe, recogida, suma, linea, limpia } from '../src/cafes.js';

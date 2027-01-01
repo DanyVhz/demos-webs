@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Pagina from '../Pagina.astro';
 import Formulario from '../nucleo/Formulario.astro';
 import negocio from '../negocio.js';
+import t from '../textos.js';
 import { agrupado } from '../nucleo/horario.js';
 import { cafes, leches, moliendas, bolsa, euros } from '../cafes.js';
 import arriba from '../img/arriba.jpg'; import mesa from '../img/mesa.jpg'; import foto from '../img/bolsa.jpg';
@@ -12,32 +13,33 @@ const campos = [
   { id: 'nombre', etiqueta: 'A nombre de', tipo: 'text', autocomplete: 'name', obligatorio: true, ancho: 'medio' },
   { id: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', autocomplete: 'tel', obligatorio: true, ancho: 'medio' },
 ];
+const tel = `tel:${negocio.telefono.replace(/\s/g, '')}`;
 ---
 <Pagina portada titulo={`${negocio.nombre}. ${negocio.lema}`}>
   <section class="barra"><div class="ancho">
-    <div class="mando"><h1>Remuévelo tú</h1><p class="di">Ponle leche y dale vueltas con el dedo. Te lo tenemos listo cuando pases.</p>
+    <div class="mando"><h1>{t.titular}</h1><p class="di">{t.entrada}</p>
       <div class="tu"><div class="nom"><output data-nombre>Solo</output><b data-precio>{euros(cafes[0].precio)}</b></div><p class="tx" data-texto>{cafes[0].texto}</p>
         <label class="l" for="leche">Leche</label><input id="leche" type="range" min="0" max="84" step="1" value="0" aria-valuetext="Solo, sin leche" />
         <fieldset class="ops" data-tipo disabled><legend class="oculto">Tipo de leche</legend>{leches.map((l, i) => <label class="op"><input type="radio" name="tipo" value={l.nombre} checked={!i} /><span>{l.nombre}{l.mas ? ` +${euros(l.mas)}` : ''}</span></label>)}</fieldset>
         <div class="ir"><button class="boton" type="button" data-anade>Añadir al pedido</button><p role="status" data-hecho></p></div></div></div>
-    <div class="taza" data-foto={base + 'cafe.jpg'}><Image src={arriba} alt="Taza de café vista desde arriba, con su plato" widths={[600, 1100]} sizes="(max-width: 860px) 122vw, 62vw" loading="eager" fetchpriority="high" /><div class="liquido velo"></div><canvas class="liquido" aria-hidden="true"></canvas></div>
+    <div class="taza" data-foto={base + 'cafe.jpg'}><Image src={arriba} alt={t.fotoTaza} widths={[600, 1100]} sizes="(max-width: 860px) 122vw, 62vw" loading="eager" fetchpriority="high" /><div class="liquido velo"></div><canvas class="liquido" aria-hidden="true"></canvas></div>
   </div></section>
 
-  <section class="carta" id="carta"><div class="ancho"><div><h2>Cuatro cafés y ya está</h2><p style="margin-top:22px;font-size:1.2rem;max-width:24em">El grano cambia cada mes. Lo que no cambia es que se muele cuando lo pides.</p></div>
+  <section class="carta" id="carta"><div class="ancho"><div><h2>{t.cartaTitulo}</h2><p style="margin-top:22px;font-size:1.2rem;max-width:24em">{t.cartaTexto}</p></div>
     <ul>{cafes.map((c) => <li><h3>{c.nombre}</h3><span class="p">{euros(c.precio)}</span><p>{c.texto}</p><button type="button" data-ver={c.leche}>Prepararlo en la taza</button></li>)}</ul></div></section>
 
-  <section class="bolsa" id="bolsa"><Image class="foto" src={foto} alt="Bolsa de papel kraft con granos de café tostado al lado" widths={[900, 1500, 2240]} sizes="100vw" />
-    <div class="caja"><h2>Llévate el grano</h2><p>{bolsa.nombre}. Tostado la semana en la que lo compras.</p><fieldset class="ops"><legend>Cómo lo quieres</legend>{moliendas.map((m, i) => <label class="op"><input type="radio" name="molienda" value={m} checked={!i} /><span>{m}</span></label>)}</fieldset><button class="boton" type="button" data-bolsa>Añadir por {euros(bolsa.precio)}</button></div></section>
+  <section class="bolsa" id="bolsa"><Image class="foto" src={foto} alt={t.fotoBolsa} widths={[900, 1500, 2240]} sizes="100vw" />
+    <div class="caja"><h2>{t.bolsaTitulo}</h2><p>{bolsa.nombre}. {t.bolsaTexto}</p><fieldset class="ops"><legend>Cómo lo quieres</legend>{moliendas.map((m, i) => <label class="op"><input type="radio" name="molienda" value={m} checked={!i} /><span>{m}</span></label>)}</fieldset><button class="boton" type="button" data-bolsa>Añadir por {euros(bolsa.precio)}</button></div></section>
 
-  <section class="calma"><Image src={mesa} alt="Café recién hecho junto a un molinillo antiguo y un saco de granos" widths={[800, 1672]} sizes="100vw" /><div class="ancho"><h2>Siéntate un rato</h2><p>Hay enchufes entre semana. Los sábados guardamos los portátiles y dejamos las mesas para hablar.</p></div></section>
+  <section class="calma"><Image src={mesa} alt={t.fotoLocal} widths={[800, 1672]} sizes="100vw" /><div class="ancho"><h2>{t.localTitulo}</h2><p>{t.localTexto}</p></div></section>
 
   <section class="pide" id="pide"><div class="ancho"><div><h2>Tu pedido</h2><ul class="lista" aria-live="polite"><li>Todavía está vacío.</li></ul></div>
-    <Formulario id="pedir" campos={campos} boton="Pedir para recoger" asunto="Pedido para Café Remolino"><input type="hidden" data-extra="Pedido" /></Formulario></div></section>
+    <Formulario id="pedir" campos={campos} boton="Pedir para recoger" asunto={`Pedido para ${negocio.nombre}`}><input type="hidden" data-extra="Pedido" /></Formulario></div></section>
 
   <section class="visita" id="visita"><div class="ancho">
-    <div><h2>Aquí huele a café</h2><p class="ya" data-horario={JSON.stringify(negocio.horario)}></p></div>
+    <div><h2>{t.visitaTitulo}</h2><p class="ya" data-horario={JSON.stringify(negocio.horario)}></p></div>
     <div><h3>Horario</h3><dl>{agrupado(negocio.horario.semana).map((g) => <Fragment><dt>{g.dias}</dt><dd>{g.tramos.join(', ') || 'Cerrado'}</dd></Fragment>)}</dl></div>
-    <div><h3>Dirección</h3><p>{negocio.direccion.calle}<br />{negocio.direccion.cp} {negocio.direccion.ciudad}</p><p style="margin-top:14px"><a href="tel:+34600000000">{negocio.telefono}</a></p></div>
+    <div><h3>Dirección</h3><p>{negocio.direccion.calle}<br />{negocio.direccion.cp} {negocio.direccion.ciudad}</p><p style="margin-top:14px"><a href={tel}>{negocio.telefono}</a></p></div>
   </div></section>
 </Pagina>
 <script>import '../nucleo/movimiento.js'; import '../nucleo/horario.js'; import '../barra.js';</script>
