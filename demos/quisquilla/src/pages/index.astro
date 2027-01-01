@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import Pagina from '../Pagina.astro';
+import Formulario from '../nucleo/Formulario.astro';
+import negocio from '../negocio.js';
+import { agrupado, DIAS } from '../nucleo/horario.js';
+import { carta, platos, menu } from '../carta.js';
+import { euros } from '../comanda.js';
+const fotos = import.meta.glob('../img/*.webp', { eager: true, import: 'default' });
+const foto = (id) => fotos[`../img/${id}.webp`];
+// Sitio de cada plato en la mesa: escritorio (x, y, tamaño) y móvil (mx, my, mt)
+const mesa = [
+  { id: 'quisquillas', x: 11, y: 33, t: 27, mx: 14, my: 21, mt: 60 },
+  { id: 'croquetas', x: 88, y: 24, t: 25, mx: 87, my: 20, mt: 54 },
+  { id: 'cana', x: 27.5, y: 84, t: 15, mx: 13, my: 86, mt: 32 },
+  { id: 'bravas', x: 7, y: 88, t: 24, mx: 88, my: 94, mt: 54 },
+  { id: 'vermu', x: 79, y: 64, t: 15, mx: 52, my: 86, mt: 30 },
+  { id: 'padron', x: 95, y: 92, t: 24, mx: 0, my: 0, mt: 0 },
+  { id: 'gildas', x: 48, y: 4, t: 17, mx: 0, my: 0, mt: 0 },
+];
+const lineas = ['¿Qué os', 'pongo?']; let n = 0;
+const hoyDias = Object.entries(menu.dias);
+const horas = ['13:00', '13:30', '14:00', '14:30', '15:00', '20:30', '21:00', '21:30', '22:00'];
+const campos = [
+  { id: 'fecha', etiqueta: 'Día', tipo: 'date', obligatorio: true, ancho: 'medio', falta: 'Elige un día.' },
+  { id: 'hora', etiqueta: 'Hora', tipo: 'select', opciones: horas, obligatorio: true, ancho: 'medio', falta: 'Elige una hora.' },
+  { id: 'personas', etiqueta: 'Cuántos sois', tipo: 'select', opciones: ['1', '2', '3', '4', '5', '6', '7', '8', 'Más de 8'], obligatorio: true, ancho: 'medio', falta: 'Elige cuántos sois.' },
+  { id: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', autocomplete: 'tel', obligatorio: true, ancho: 'medio' },
+  { id: 'nombre', etiqueta: 'A nombre de', tipo: 'text', autocomplete: 'name', obligatorio: true },
+  { id: 'notas', etiqueta: 'Alergias, carrito, trona…', tipo: 'textarea', filas: 2 },
+];
+---
+<Pagina portada titulo={`${negocio.nombre}. ${negocio.lema}`}>
+  <section class="mesa" aria-label="Mesa">
+    <div class="centro">
+      <h1 class="mano" aria-label="¿Qué os pongo?">{lineas.map((l) => <span aria-hidden="true">{[...l].map((c) => <i class={c === ' ' ? 'hueco-letra' : undefined} style={`--i:${n++}`}>{c}</i>)}</span>)}</h1>
+      <p class="di">Toca lo que te apetezca y te lo apunto en el mantel.</p>
+      <p class="ir"><a class="boton" href="#carta">Ver la carta</a><a class="boton hueco" href="#reserva">Reservar mesa</a></p>
+    </div>
+    {mesa.map((m, i) => { const p = platos.find((q) => q.id === m.id); return (
+      <button type="button" class:list={['plato', { 'no-movil': !m.mt }]} data-suma={m.id} style={`--x:${m.x}%;--y:${m.y}%;--t:${m.t}vw;--mx:${m.mx}%;--my:${m.my}%;--mt:${m.mt}vw;--n:${i}`} aria-label={`Apuntar ${p.nombre}, ${euros(p.precio)}`}>
+        <Image src={foto(m.id)} alt="" widths={[240, 420, 700]} sizes={`(max-width: 760px) ${m.mt || 1}vw, ${m.t}vw`} loading="eager" /><span aria-hidden="true">{p.nombre}, {euros(p.precio)}</span>
+      </button>); })}
+    <Image class="boli" src={foto('boli')} alt="" widths={[300, 600]} sizes="24vw" loading="eager" />
+  </section>
+
+  <div class="ancho pedido">
+    <div id="carta">
+      {carta.map((g) => <section class="grupo"><h2 class="mano">{g.grupo}</h2><ul>
+        {g.platos.map((p) => <li class="pl">
+          <Image src={foto(p.id)} alt={p.nombre} widths={[280, 480, 700]} sizes="(max-width: 760px) 45vw, 28vw" />
+          <div class="nom"><h3>{p.nombre}</h3><span>{euros(p.precio)}</span></div>
+          <div><p>{p.texto}</p><p class="al">{p.alergenos.length ? `Lleva ${p.alergenos.join(', ')}.` : 'Sin alérgenos declarados.'}</p></div>
+          <div class="pon" data-pon={p.id}><button type="button" class="mas" data-suma={p.id} aria-label={`Apuntar ${p.nombre}`}>Apuntar</button></div>
+        </li>)}
+      </ul></section>)}
+    </div>
+    <aside class="comanda" id="comanda" aria-labelledby="t-comanda">
+      <h2 class="mano" id="t-comanda">La comanda</h2>
+      <p class="vacia">Aún no habéis pedido nada.</p>
+      <ol></ol>
+      <p class="suma" hidden><span>Total</span><b></b></p>
+      <p class="nota">Es orientativa: puedes cambiarla al llegar y se paga en la taberna.</p>
+      <a class="boton" href="#reserva">Reservar mesa con esto</a>
+      <button type="button" class="borra" hidden>Cambiar el mantel y empezar de cero</button>
+      <p class="oculto" role="status"></p>
+    </aside>
+  </div>
+
+  <section class="hoy" id="hoy"><div class="ancho">
+    <div><h2 class="mano">Menú del día</h2><div class="dias" role="group" aria-label="Día">{hoyDias.map(([d]) => <button type="button" data-dia={d} aria-pressed="false">{DIAS[d - 1][0].toUpperCase() + DIAS[d - 1].slice(1)}</button>)}</div>
+      <p class="pr"><strong>{euros(menu.precio)}</strong><br />{menu.incluye} Mediodía de martes a viernes.</p></div>
+    <div>{hoyDias.map(([d, m]) => <dl data-panel={d} aria-label={DIAS[d - 1]}><div><dt>Primero</dt><dd>{m.primero}</dd></div><div><dt>Segundo</dt><dd>{m.segundo}</dd></div><div><dt>Postre</dt><dd>{m.postre}</dd></div></dl>)}</div>
+  </div></section>
+
+  <section class="reserva" id="reserva"><div class="ancho">
+    <div><h2 class="mano">¿Os guardo mesa?</h2><p class="lleva">Si ya has pedido arriba, la comanda va con la reserva.</p></div>
+    <div class="pega"><Formulario id="reservar" campos={campos} boton="Reservar mesa" asunto="Reserva en Taberna Quisquilla"><input type="hidden" data-extra="Comanda" /></Formulario></div>
+  </div></section>
+
+  <section class="visita" id="visita"><div class="ancho">
+    <div><h2 class="mano">Aquí nos tienes</h2><p style="margin-top:22px;font-weight:600;font-size:1.15rem" data-horario={JSON.stringify(negocio.horario)}></p></div>
+    <div><h3>Horario</h3><dl>{agrupado(negocio.horario.semana).map((g) => <Fragment><dt>{g.dias}</dt><dd>{g.tramos.length ? g.tramos.map((t, i) => <Fragment>{i > 0 && <br />}{t}</Fragment>) : 'Cerrado'}</dd></Fragment>)}</dl></div>
+    <div><h3>Dirección</h3><p>{negocio.direccion.calle}<br />{negocio.direccion.cp} {negocio.direccion.ciudad}</p><p style="margin-top:14px"><a href="tel:+34600000000">{negocio.telefono}</a></p></div>
+  </div></section>
+  <a class="barra" href="#comanda" hidden><span></span><u>Ver comanda</u></a>
+</Pagina>
+<script>import '../nucleo/movimiento.js'; import '../nucleo/horario.js'; import '../mantel.js';</script>

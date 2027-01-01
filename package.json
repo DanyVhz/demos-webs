@@ -1,0 +1,25 @@
+{
+  "name": "kit-webs-clientes",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "plantilla",
+    "demos/*",
+    "clientes/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "nuevo": "node scripts/nuevo.mjs",
+    "nucleo": "node scripts/nucleo.mjs",
+    "plantilla": "npm run dev -w plantilla",
+    "quisquilla": "npm run dev -w quisquilla",
+    "pua": "npm run dev -w pua",
+    "bisagra": "npm run dev -w bisagra",
+    "build": "npm run build --workspaces --if-present",
+    "revisar": "npm run revisar --workspaces --if-present",
+    "test": "npm test --workspaces --if-present",
+    "demos": "node scripts/demos.mjs"
+  }
+}

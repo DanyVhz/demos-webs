@@ -1,0 +1,50 @@
+---
+import Pagina from '../Pagina.astro';
+import Formulario from '../nucleo/Formulario.astro';
+import negocio from '../negocio.js';
+import { agrupado } from '../nucleo/horario.js';
+import { zonas, pasos, precios } from '../zonas.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const campos = [
+  { id: 'zona', etiqueta: 'Qué te molesta', tipo: 'select', opciones: [...zonas.map((z) => z.nombre), 'Varias zonas', 'Prefiero contarlo allí'], obligatorio: true },
+  { id: 'desde', etiqueta: 'Desde cuándo', tipo: 'select', opciones: ['Hace unos días', 'Hace unas semanas', 'Hace meses', 'Va y viene'], ancho: 'medio' },
+  { id: 'cuando', etiqueta: 'Cuándo te viene bien', tipo: 'select', opciones: ['Por la mañana', 'A mediodía', 'Por la tarde', 'Me da igual'], obligatorio: true, ancho: 'medio' },
+  { id: 'nombre', etiqueta: 'Nombre', tipo: 'text', autocomplete: 'name', obligatorio: true, ancho: 'medio' },
+  { id: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', autocomplete: 'tel', obligatorio: true, ancho: 'medio' },
+];
+const dudas = [
+  ['¿Necesito que me mande un médico?', 'No para pedir cita. Si tienes informes o pruebas recientes, tráelos.'],
+  ['¿Qué ropa llevo?', 'Cómoda y que deje ver la zona. Al señalarla en el maniquí te decimos cuál.'],
+  ['¿Cuántas sesiones voy a necesitar?', 'Depende de lo que encontremos. Al acabar la primera visita te damos una previsión.'],
+  ['¿Dais factura para el seguro?', 'Sí, con el número de colegiado. Pregunta a tu aseguradora si te la reembolsa.'],
+];
+---
+<Pagina portada titulo={`${negocio.nombre}. ${negocio.lema}`}>
+  <div class="cuerpo"><div class="ancho rejilla">
+    <div class="titulo"><h1>Señala dónde te molesta</h1><p>Toca el maniquí o elige la zona. También puedes moverle los brazos y las piernas.</p></div>
+    <div class="figura"><img src={base + 'maniqui.webp'} alt="" width="1000" height="1000" fetchpriority="high" /><canvas role="img" aria-label="Maniquí de madera articulado. Las zonas se eligen también con los botones."></canvas></div>
+    <div class="zonas" id="zonas">
+      <div class="chips" role="group" aria-label="Zona">{zonas.map((z) => <button type="button" data-zona={z.id} aria-pressed="false">{z.nombre}</button>)}</div>
+      <div class="ficha" aria-live="polite"><h2>¿Qué te pasa?</h2><p class="pista">Elige una zona y te contamos qué te preguntaremos y qué ropa traer.</p></div>
+    </div>
+    <div class="pasos" id="primera"><h2>La primera visita dura una hora</h2><ol>{pasos.map((p) => <li data-pose={p.pose}><h3>{p.titulo} <span>{p.min}</span></h3><p>{p.texto}</p></li>)}</ol></div>
+  </div></div>
+
+  <section class="precios" id="precios"><div class="ancho par"><h2>Lo que cuesta</h2><ul>{precios.map((p) => <li><h3>{p.nombre}</h3><span class="p">{p.precio} €</span><p>{p.detalle}. {p.tiempo}.</p></li>)}</ul></div></section>
+
+  <section class="antes" aria-labelledby="t-antes"><div class="ancho par"><h2 id="t-antes">Cuándo no venir aquí primero</h2><div><ul>
+    <li>Tienes dolor en el pecho o te cuesta respirar.</li><li>Has perdido fuerza o sensibilidad de golpe en un brazo o una pierna.</li><li>Te has dado un golpe fuerte y no puedes apoyar o la zona está deformada.</li><li>Te duele la espalda y además tienes fiebre o no controlas el pis.</li></ul>
+    <p class="fin">En esos casos, ve a urgencias o llama al <a href="tel:112">112</a>. Nosotros podemos esperar.</p></div></div></section>
+
+  <section class="dudas"><div class="ancho par"><h2>Dudas habituales</h2><div>{dudas.map(([p, r]) => <details><summary>{p}</summary><p>{r}</p></details>)}</div></div></section>
+
+  <section class="cita" id="cita"><div class="ancho par"><div><h2>Pide cita</h2><p class="lado">Te llamamos para cerrar la hora. No hace falta que nos cuentes más por aquí.</p></div>
+    <div class="caja"><Formulario id="pedir" campos={campos} boton="Pedir cita" asunto="Cita en Bisagra Fisioterapia" /></div></div></section>
+
+  <section class="visita" id="visita"><div class="ancho">
+    <div><h2>Dónde estamos</h2><p class="ya" data-horario={JSON.stringify(negocio.horario)}></p></div>
+    <div><h3>Horario</h3><dl>{agrupado(negocio.horario.semana).map((g) => <Fragment><dt>{g.dias}</dt><dd>{g.tramos.length ? g.tramos.join(', ') : 'Cerrado'}</dd></Fragment>)}</dl></div>
+    <div><h3>Dirección</h3><p>{negocio.direccion.calle}<br />{negocio.direccion.cp} {negocio.direccion.ciudad}</p><p style="margin-top:10px">{negocio.direccion.llegar}</p><p style="margin-top:14px"><a href="tel:+34600000000">{negocio.telefono}</a></p></div>
+  </div></section>
+</Pagina>
+<script>import '../nucleo/horario.js'; import '../clinica.js';</script>

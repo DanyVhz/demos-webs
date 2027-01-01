@@ -1,0 +1,6 @@
+---
+import Pagina from '../Pagina.astro';
+import Legal from '../nucleo/Legal.astro';
+import negocio from '../negocio.js';
+---
+<Pagina indexa={false} titulo={`Cookies. ${negocio.nombre}`} descripcion={`Cookies de la web de ${negocio.nombre}.`}><Legal pagina="cookies" /></Pagina>

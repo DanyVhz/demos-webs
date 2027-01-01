@@ -1,0 +1,45 @@
+---
+// Cabecera técnica de todas las páginas: SEO, redes, accesibilidad y avisos de estado.
+import './base.css';
+import negocio from '../negocio.js';
+import { fichaNegocio, seguro } from './seo.js';
+const { titulo, descripcion = negocio.descripcion, indexa = true, portada = false, fuentes = [], color = '#ffffff', clase } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ruta = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/');
+const canonica = new URL(portada ? `${base}/` : ruta + '.html', Astro.site).href;
+const og = new URL(`${base}/og.jpg`, Astro.site).href;
+const publica = negocio.estado === 'real' && indexa;
+---
+<!doctype html>
+<html lang={negocio.idioma} class="sin-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    {!publica && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonica} />
+    <meta name="theme-color" content={color} />
+    <link rel="icon" href={`${base}/icono.svg`} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={negocio.nombre} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    {fuentes.map((f) => <link rel="preload" href={f} as="font" type="font/woff2" crossorigin />)}
+    {portada && negocio.estado === 'real' && <script is:inline type="application/ld+json" set:html={seguro(fichaNegocio(negocio, og))} />}
+    <script is:inline>document.documentElement.classList.replace('sin-js', 'con-js');</script>
+    <slot name="cabeza" />
+  </head>
+  <body class={clase}>
+    <a class="salto" href="#contenido">Saltar al contenido</a>
+    {negocio.estado === 'concepto' && <aside class="concepto" aria-label="Aviso">Web de concepto. {negocio.nombre} no existe: es una demostración de <a href={negocio.autor.url}>{negocio.autor.nombre}</a>.</aside>}
+    {negocio.estado === 'ejemplo' && <aside class="concepto" aria-label="Aviso">Plantilla con datos de ejemplo. Cámbialos en src/negocio.js.</aside>}
+    <slot />
+  </body>
+</html>

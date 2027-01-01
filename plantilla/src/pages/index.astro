@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import Pagina from '../Pagina.astro';
+import Formulario from '../nucleo/Formulario.astro';
+import Visita from '../secciones/Visita.astro';
+import negocio from '../negocio.js';
+import c from '../contenido.js';
+const { portada, servicios, pasos, galeria, sobre, opiniones, preguntas, contacto } = c;
+---
+<Pagina portada titulo={`${negocio.nombre}. ${negocio.lema}`}>
+  <div class="ancho portada">
+    <h1>{portada.titulo}</h1>
+    <div><p class="texto">{portada.texto}</p><a class="boton" href="#contacto">{portada.accion}</a><p class="dato"><span data-horario={JSON.stringify(negocio.horario)}></span></p></div>
+  </div>
+
+  {servicios?.lista?.length > 0 && <section id="servicios" class="servicios"><div class="ancho dos">
+    <div><h2 data-mov="lineas">{servicios.titulo}</h2><p>{servicios.texto}</p></div>
+    <ul>{servicios.lista.map((s) => <li><h3>{s.nombre}</h3><span class="precio">{s.precio}</span><p>{s.detalle}</p></li>)}</ul>
+  </div></section>}
+
+  {pasos?.lista?.length > 0 && <section class="pasos"><div class="ancho"><h2 data-mov="lineas">{pasos.titulo}</h2>
+    <ol>{pasos.lista.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>
+  </div></section>}
+
+  {galeria?.fotos?.length > 0 && <section id="galeria" class="galeria"><div class="ancho"><h2>{galeria.titulo}</h2>
+    <div class="fotos">{galeria.fotos.map((f) => <figure data-mov="abre"><Image src={f.src} alt={f.alt} widths={[480, 900, 1400]} sizes="(max-width: 860px) 100vw, 60vw" /></figure>)}</div>
+  </div></section>}
+
+  {sobre?.texto?.length > 0 && <section id="sobre" class="sobre"><div class="ancho dos"><h2 data-mov="lineas">{sobre.titulo}</h2><div>{sobre.texto.map((t) => <p>{t}</p>)}</div></div></section>}
+
+  {opiniones?.lista?.length > 0 && <section class="opiniones"><div class="ancho dos"><h2>{opiniones.titulo}</h2>
+    <ul>{opiniones.lista.map((o) => <li><blockquote><p>{o.texto}</p></blockquote><p>{o.autor}{o.fuente && <Fragment>, en <a href={o.enlace}>{o.fuente}</a></Fragment>}</p></li>)}</ul>
+  </div></section>}
+
+  {preguntas?.lista?.length > 0 && <section class="preguntas"><div class="ancho dos"><h2>{preguntas.titulo}</h2>
+    <div>{preguntas.lista.map((q) => <details><summary>{q.p}</summary><p>{q.r}</p></details>)}</div>
+  </div></section>}
+
+  <Visita />
+
+  <section id="contacto" class="contacto"><div class="ancho dos">
+    <div><h2>{contacto.titulo}</h2><p>{contacto.texto}</p></div>
+    <Formulario campos={contacto.campos} boton={contacto.boton} />
+  </div></section>
+</Pagina>
+<script>import '../nucleo/movimiento.js';</script>

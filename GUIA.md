@@ -1,0 +1,108 @@
+# Guía de trabajo
+
+## 1. Antes de programar
+
+1. Rellena `documentos/1-cuestionario-cliente.md` con el cliente.
+2. Envíale la propuesta (`documentos/2-propuesta.md`) y espera su sí por escrito.
+3. Pide fotos propias. Diez fotos buenas del local hacen más que cualquier animación.
+
+## 2. Montar la web
+
+```bash
+npm run nuevo -- "Nombre del negocio"
+npm run dev -w nombre-del-negocio
+```
+
+Edita en este orden:
+
+| Archivo | Qué cambia |
+|---|---|
+| `src/negocio.js` | Nombre, teléfono, dirección, horario, formulario y datos legales |
+| `src/contenido.js` | Textos y secciones. Una sección vacía no sale |
+| `src/styles/tema.css` | Colores, letra y espacios. Las primeras 15 líneas cambian casi todo |
+| `src/img/` | Fotos. Astro las convierte a WebP en varios tamaños |
+| `public/icono.svg` | Icono de la pestaña |
+
+Para añadir fotos a la galería, en `src/contenido.js`:
+
+```js
+import barra from './img/barra.jpg';
+// …
+galeria: { titulo: 'El local', fotos: [{ src: barra, alt: 'Barra de zinc con seis taburetes' }] },
+```
+
+Después crea la imagen que sale al compartir el enlace: `npm run og -w nombre-del-negocio`.
+
+## 3. Hacer que no parezca una plantilla
+
+La plantilla resuelve lo que no se ve. Lo que se recuerda tienes que ponerlo tú. Las demos siguen siempre la misma receta:
+
+1. Busca un objeto del oficio: un mantel, un peine, un maniquí.
+2. Haz que ese objeto **haga** lo que el cliente necesita: pedir, reservar, explicar.
+3. Saca de él los colores y la letra.
+4. Deja el resto en calma.
+
+## 4. Formulario
+
+En `negocio.js`, `formulario.destino`:
+
+- `'whatsapp'`: abre WhatsApp con el mensaje escrito. Gratis y sin cuentas. Es lo más práctico para la mayoría.
+- `'servicio'`: llega por correo. Crea un formulario en Formspree, Getform o similar, pega su dirección en `url` y su nombre en `proveedor`. Envía uno de prueba antes de entregar.
+- `'demo'`: no envía nada.
+
+Si preguntas por molestias, alergias o lesiones, pon `salud: true`. Son datos de salud y necesitan permiso expreso.
+
+## 5. Revisar
+
+```bash
+npm run build -w nombre-del-negocio
+npm run revisar -w nombre-del-negocio
+```
+
+`revisar` avisa de datos de ejemplo, textos legales sin rellenar, enlaces rotos, imágenes sin descripción y fotos pesadas. Si dice **Impide publicar**, no publiques. Con `estado: 'real'`, lo que antes era un aviso pasa a ser un error.
+
+Mírala también en un móvil de verdad y pasa [PageSpeed Insights](https://pagespeed.web.dev) cuando esté publicada.
+
+## 6. Publicar
+
+Cada cliente, su propio repositorio **privado** y su propio alojamiento.
+
+**Netlify, Vercel o Cloudflare Pages.** Conecta el repositorio. Comando: `npm run build`. Carpeta: `dist`. Después añade el dominio del cliente desde su panel. Revisa antes si su plan gratuito permite uso comercial.
+
+**GitHub Pages.** La plantilla trae el flujo en `.github/workflows/pages.yml`. Actívalo en Settings → Pages → Source: GitHub Actions. Con plan gratuito, el repositorio tiene que ser público.
+
+El dominio debe estar **a nombre del cliente**, con su correo y pagado por él.
+
+## 7. Entregar
+
+Sigue `documentos/3-lista-de-entrega.md`.
+
+## Mejoras en la plantilla
+
+Lo común vive en `plantilla/src/nucleo`. Si arreglas algo ahí:
+
+```bash
+npm run nucleo                 # lo lleva a las demos
+npm run nucleo -- bar-manolo   # lo lleva a un cliente
+```
+
+Sustituye los archivos del núcleo en ese proyecto, así que no los personalices dentro de un cliente.
+
+## Si algo falla
+
+| Qué ves | Qué hacer |
+|---|---|
+| `command not found: npm` | Instala Node.js y abre otra terminal |
+| `Cannot find package` | `npm install` en la carpeta raíz |
+| La página sale en blanco | Lee la terminal: casi siempre es una coma o una comilla en `negocio.js` o `contenido.js` |
+| Publicada sin estilos | La dirección de `url` en `negocio.js` no coincide con la real. Incluye la subcarpeta si la hay |
+| El cliente ve la versión antigua | Caché del navegador. Recarga o espera unos minutos |
+| No se mueve nada | Mira si tu sistema tiene activado "reducir movimiento". En ese caso es correcto |
+| `npm audit` avisa de `svgo` o `css-select` | Son herramientas de compilación de Astro y no llegan a la web. No uses `--force`: instala un Astro antiguo. Actualiza con `npm update` |
+
+## Lo que no hace este kit
+
+- No cobra, no gestiona pedidos y no tiene panel para que el cliente edite.
+- Las horas libres de Púa son de ejemplo. Para reservas reales hay que conectar `src/agenda.js` con el programa de citas del negocio.
+- Los textos legales son un punto de partida, no asesoría. Que los revise un profesional, sobre todo en salud.
+- Los textos médicos de Bisagra son de muestra. Los tiene que validar el fisioterapeuta.

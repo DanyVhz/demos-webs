@@ -1,0 +1,17 @@
+---
+// Horario, dirección y teléfonos. El mapa es un enlace: un mapa incrustado obligaría a pedir permiso de cookies.
+import negocio from '../negocio.js';
+import { agrupado } from '../nucleo/horario.js';
+const { direccion: d, horario: h } = negocio;
+const mapa = d.mapa || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${negocio.nombre} ${d.calle} ${d.ciudad}`)}`;
+---
+<section id="visita" class="visita"><div class="ancho dos">
+  <div><h2>Horario y dirección</h2><p class="dato"><span data-horario={JSON.stringify(h)}></span></p></div>
+  <div class="bloques">
+    <div><h3>Horario</h3><dl>{agrupado(h.semana).map((g) => <Fragment><dt>{g.dias}</dt><dd>{g.tramos.length ? g.tramos.map((t, i) => <Fragment>{i > 0 && <br />}{t}</Fragment>) : 'Cerrado'}</dd></Fragment>)}</dl></div>
+    <div><h3>Dónde estamos</h3><p>{d.calle}<br />{d.cp} {d.ciudad}</p>{d.llegar && <p style="margin-top:12px">{d.llegar}</p>}
+      <p style="margin-top:16px"><a href={mapa}>Abrir en el mapa</a></p>
+      <p style="margin-top:16px"><a href={`tel:${negocio.telefono.replace(/\s/g, '')}`}>{negocio.telefono}</a><br /><a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></p></div>
+  </div>
+</div></section>
+<script>import '../nucleo/horario.js';</script>

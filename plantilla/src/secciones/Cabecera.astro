@@ -1,0 +1,25 @@
+---
+import negocio from '../negocio.js';
+import contenido from '../contenido.js';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
+const c = contenido;
+const enlaces = [
+  c.servicios?.lista?.length && ['#servicios', c.servicios.titulo],
+  c.galeria?.fotos?.length && ['#galeria', c.galeria.titulo],
+  c.sobre?.texto?.length && ['#sobre', c.sobre.titulo],
+  ['#visita', 'Horario y dirección'],
+].filter(Boolean);
+---
+<header class="cabecera"><div class="ancho">
+  <a class="marca" href={base}>{negocio.nombre}</a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menú</button>
+  <nav id="nav" aria-label="Principal"><ul>{enlaces.map(([h, t]) => <li><a href={base + h}>{t}</a></li>)}</ul></nav>
+  <a class="boton" href={base + '#contacto'}>{c.portada.accion}</a>
+</div></header>
+<script>
+  const b = document.querySelector('.menu'), n = document.getElementById('nav');
+  const pon = (v) => { n.classList.toggle('abierto', v); b.setAttribute('aria-expanded', String(v)); b.textContent = v ? 'Cerrar' : 'Menú'; };
+  b.addEventListener('click', () => pon(b.getAttribute('aria-expanded') !== 'true'));
+  n.addEventListener('click', (e) => { if (e.target.closest('a')) pon(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && b.getAttribute('aria-expanded') === 'true') { pon(false); b.focus(); } });
+</script>

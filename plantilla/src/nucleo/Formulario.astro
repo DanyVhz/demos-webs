@@ -1,0 +1,47 @@
+---
+// Formulario accesible. Los campos salen de contenido.js.
+import negocio from '../negocio.js';
+const { id = 'contacto-form', campos, boton = 'Enviar', asunto = `Consulta desde la web de ${negocio.nombre}` } = Astro.props;
+const { formulario: cfg, whatsapp } = negocio;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const salud = cfg.salud ? [{ id: 'salud', tipo: 'casilla', etiqueta: 'Consentimiento', obligatorio: true, falta: 'Necesitamos tu permiso para leer lo que nos cuentas sobre tu salud.' }] : [];
+const todos = [...campos, ...salud, { id: 'privacidad', tipo: 'casilla', etiqueta: 'Privacidad', obligatorio: true, falta: 'Marca la casilla para poder enviarlo.' }];
+const datos = { destino: cfg.destino, url: cfg.url, whatsapp, asunto, campos: todos.map(({ id, etiqueta, tipo, obligatorio, falta }) => ({ id, etiqueta, tipo, obligatorio, falta })) };
+const nativo = cfg.destino === 'servicio' ? { action: cfg.url, method: 'post' } : {};
+---
+<form id={id} class="formulario" data-formulario={JSON.stringify(datos)} {...nativo}>
+  <slot name="antes" />
+  {campos.map((c) => (
+    <div class:list={['campo', c.ancho]}>
+      <label for={`${id}-${c.id}`}>{c.etiqueta}{!c.obligatorio && <span class="opcional"> (opcional)</span>}</label>
+      {c.ayuda && <p class="ayuda" id={`${id}-${c.id}-ayuda`}>{c.ayuda}</p>}
+      {c.tipo === 'textarea' ? (
+        <textarea id={`${id}-${c.id}`} name={c.id} rows={c.filas || 4} maxlength="1500" required={c.obligatorio} aria-describedby={`${c.ayuda ? `${id}-${c.id}-ayuda ` : ''}${id}-${c.id}-error`}></textarea>
+      ) : c.tipo === 'select' ? (
+        <select id={`${id}-${c.id}`} name={c.id} required={c.obligatorio} aria-describedby={`${id}-${c.id}-error`}>
+          <option value="">Elige una opción</option>
+          {c.opciones.map((o) => <option>{o}</option>)}
+        </select>
+      ) : (
+        <input id={`${id}-${c.id}`} name={c.id} type={c.tipo} autocomplete={c.autocomplete} inputmode={c.tipo === 'tel' ? 'tel' : undefined} min={c.min} max={c.max} required={c.obligatorio} aria-describedby={`${c.ayuda ? `${id}-${c.id}-ayuda ` : ''}${id}-${c.id}-error`} />
+      )}
+      <p class="error" id={`${id}-${c.id}-error`} hidden></p>
+    </div>
+  ))}
+  <div class="trampa" aria-hidden="true"><label>No rellenes este campo <input name="web2" tabindex="-1" autocomplete="off" /></label></div>
+  {cfg.salud && <div class="campo casilla">
+    <input id={`${id}-salud`} name="salud" type="checkbox" required aria-describedby={`${id}-salud-error`} />
+    <label for={`${id}-salud`}>Permito que uséis lo que cuento sobre mi salud para preparar la cita.</label>
+    <p class="error" id={`${id}-salud-error`} hidden></p>
+  </div>}
+  <div class="campo casilla">
+    <input id={`${id}-privacidad`} name="privacidad" type="checkbox" required aria-describedby={`${id}-privacidad-error`} />
+    <label for={`${id}-privacidad`}>He leído la <a href={`${base}/privacidad.html`}>política de privacidad</a>.</label>
+    <p class="error" id={`${id}-privacidad-error`} hidden></p>
+  </div>
+  <slot />
+  <button type="submit" class="boton">{boton}</button>
+  <p class="aviso" data-aviso role="status" hidden></p>
+  <noscript><p class="aviso">Para enviar el formulario necesitas JavaScript. También puedes llamarnos al <a href={`tel:${negocio.telefono.replace(/\s/g, '')}`}>{negocio.telefono}</a>.</p></noscript>
+</form>
+<script>import './formulario.js';</script>

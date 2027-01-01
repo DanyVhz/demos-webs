@@ -1,0 +1,43 @@
+:root {
+  --papel: #ffffff; --tinta: #0c1220; --azul: #0862c4; --claro: #cfe6fb; --rojo: #d81f2a; --acento: var(--rojo); --sobre-acento: #fff; --linea: #8296ad; --mal: #a3141d; --foco: #ffb000;
+  --letra: 'Onest Variable', Arial, sans-serif; --ancha: 'Anybody Variable', 'Arial Black', sans-serif;
+  --margen: clamp(18px, 4vw, 64px); --tope: 1560px; --alto-cabecera: 20px;
+}
+h1, h2, .gordo { font-family: var(--ancha); font-stretch: 125%; font-weight: 850; letter-spacing: -.035em; line-height: .96; }
+h2 { font-size: clamp(2.1rem, 5.2vw, 5.2rem); }
+.cabecera .ancho { display: flex; align-items: center; gap: 4px 30px; padding-block: 18px; } .marca { font: 900 1.7rem/1 var(--ancha); font-stretch: 150%; letter-spacing: -.05em; text-decoration: none; margin-right: auto; } .cabecera nav { display: flex; gap: 28px; font-weight: 600; } .cabecera nav a { text-decoration: none; padding: 12px 0; } .cabecera nav a:hover { text-decoration: underline; }
+
+/* Agenda: el peine */
+.cita { background: var(--azul); color: #fff; min-height: calc(100svh - 38px); display: flex; flex-direction: column; overflow: clip; }
+.cita .arriba { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px clamp(28px, 5vw, 90px); align-items: end; padding-top: clamp(10px, 2.5vh, 50px); }
+.cita h1 { font-size: clamp(2.7rem, min(7.3vw, 11svh), 8rem); }
+.ops { display: grid; gap: 16px; } .ops fieldset > div { display: flex; flex-wrap: wrap; gap: 8px; } .ops legend { font-weight: 600; margin-bottom: 8px; }
+.op { position: relative; } .op input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .op span { display: block; padding: 10px 15px; border: 2px solid #ffffffa6; font-weight: 600; line-height: 1.25; } .op:hover span { border-color: #fff; } .op input:checked + span { background: #fff; color: var(--azul); border-color: #fff; } .op input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 3px; }
+.peine { position: relative; margin: auto var(--margen) 0; margin-top: clamp(22px, 4vh, 56px); --n: 20; }
+.peine svg { width: 100%; height: clamp(200px, 36svh, 430px); overflow: visible; }
+.peine .lomo, .peine .pua { fill: var(--tinta); } .peine .pua.rota { fill: #07457f; } .peine .pua.otra { opacity: .5; } .peine .pua.sel { fill: #fff; } .peine .grab { font: 900 30px var(--ancha); font-stretch: 150%; fill: #33425c; letter-spacing: -.04em; }
+.horas { position: absolute; inset: 0; display: grid; } .horas label { position: absolute; cursor: pointer; display: flex; justify-content: center; align-items: flex-end; font-weight: 700; font-size: clamp(.84rem, 1.15vw, 1.15rem); } .horas input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; } .horas label span { transform: translateY(calc(100% + 8px)); transition: transform .2s; } .horas .no { cursor: default; } .horas .no span { opacity: .62; text-decoration: line-through; font-weight: 400; } .horas .sel span { background: #fff; color: var(--azul); padding: 2px 6px; margin: -2px -6px; } .horas input:disabled { cursor: not-allowed; } .horas input:focus-visible + span { outline: 3px solid var(--foco); outline-offset: 4px; }
+.listo { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px; margin-top: 46px; padding-bottom: clamp(14px, 2.5vh, 36px); min-height: 84px; } .listo p { font-size: 1.15rem; font-weight: 500; margin-right: auto; } .listo .son { background: none; border: 0; color: #fff; text-decoration: underline; text-underline-offset: 4px; padding: 12px 0; } .listo .boton[aria-disabled=true] { background: #07457f; }
+.sin-js .peine, .sin-js .ops, .sin-js .listo .son { display: none; }
+
+/* Poste de barbero */
+.poste { height: clamp(40px, 6vw, 84px); overflow: hidden; position: relative; }
+.poste::before { content: ''; position: absolute; inset: 0 -900px; background: repeating-linear-gradient(-58deg, #fff 0 46px, var(--rojo) 46px 92px, #fff 92px 138px, var(--azul) 138px 184px); transform: translateX(var(--giro, 0px)); }
+
+.trabajo { padding-block: clamp(70px, 10vw, 160px); } .trabajo .ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 30px clamp(28px, 6vw, 110px); align-items: center; }
+.trabajo .bote { width: 118%; max-width: none; margin-left: -12%; }
+.serv { margin-top: clamp(24px, 4vw, 56px); } .serv li { display: grid; grid-template-columns: clamp(96px, 13vw, 190px) 1fr auto; gap: 8px 24px; align-items: center; border-top: 3px solid var(--tinta); } .serv li > div { padding-block: 14px; } .serv li:last-child { border-bottom: 3px solid var(--tinta); } .serv img { margin-block: -4%; transition: transform .5s cubic-bezier(.2,1.4,.4,1); } .serv li:hover img { transform: rotate(-9deg) scale(1.08); } .serv h3 { font: 800 clamp(1.3rem, 2vw, 2rem)/1.05 var(--ancha); font-stretch: 115%; letter-spacing: -.03em; } .serv p { margin-top: 6px; } .serv .p { font: 850 clamp(1.5rem, 2.8vw, 2.8rem)/1 var(--ancha); letter-spacing: -.04em; } .serv .p small { display: block; font: 500 .95rem var(--letra); letter-spacing: 0; margin-top: 6px; }
+
+.normas { background: var(--claro); padding-block: clamp(70px, 10vw, 150px); } .normas .ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 32px clamp(28px, 6vw, 110px); } .normas li { padding: 22px 0; border-top: 3px solid var(--tinta); } .normas h3 { font-size: 1.35rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -.02em; } .normas p { max-width: 38em; }
+.pide { padding-block: clamp(70px, 10vw, 150px); } .pide .ancho { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 36px clamp(28px, 6vw, 110px); align-items: start; } .pide .tu { margin-top: 26px; font-size: 1.35rem; line-height: 1.35; font-weight: 500; } .pide .tu a { font-size: 1.05rem; }
+.visita { background: var(--azul); color: #fff; padding-block: clamp(60px, 8vw, 120px); } .visita .ancho { display: grid; grid-template-columns: minmax(0, 1.4fr) 1fr 1fr; gap: 40px; } .visita h3 { font-size: 1.2rem; margin-bottom: 12px; } .visita dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 24px; } .visita dt { font-weight: 600; } .visita .ya { margin-top: 20px; font-weight: 600; font-size: 1.1rem; }
+.pie { background: var(--tinta); color: #fff; } .pie .ancho { display: flex; flex-wrap: wrap; gap: 8px 26px; padding-block: 30px; align-items: center; } .pie strong { margin-right: auto; } .pie a { padding: 8px 0; }
+
+@media (max-width: 760px) {
+  .cabecera nav a:not(:last-child) { display: none; }
+  .cita .arriba, .trabajo .ancho, .normas .ancho, .pide .ancho, .visita .ancho { grid-template-columns: minmax(0, 1fr); } .cita h1 { font-size: 13.2vw; font-stretch: 105%; } h2 { font-size: 10.5vw; font-stretch: 105%; }
+  .peine { margin-inline: 0 var(--margen); margin-block: 30px 0; } .peine svg { height: calc(var(--n) * 46px + 40px); }
+  .horas label { justify-content: flex-end; align-items: center; } .horas label span { transform: translateX(-14px); color: #fff; } .horas .no span { color: #fff; transform: translateX(-14px); } .horas .sel span { transform: translateX(-16px); }
+  .listo { margin-top: 20px; position: sticky; bottom: 0; background: var(--azul); z-index: 5; min-height: 0; padding-block: 12px calc(12px + env(safe-area-inset-bottom)); margin-inline: 0; } .listo p { font-size: 1.05rem; flex-basis: 100%; } .listo .boton { flex: 1; }
+  .trabajo .bote { width: 100%; margin: -6% 0; } .serv li { grid-template-columns: 84px 1fr auto; gap: 6px 14px; }
+}

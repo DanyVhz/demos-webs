@@ -1,0 +1,14 @@
+---
+// Marco común: fuentes, tema, cabecera y pie.
+import '@fontsource-variable/instrument-sans/wdth.css';
+import letra from '@fontsource-variable/instrument-sans/files/instrument-sans-latin-wdth-normal.woff2?url';
+import Base from './nucleo/Base.astro';
+import './styles/tema.css';
+import Cabecera from './secciones/Cabecera.astro';
+import Pie from './secciones/Pie.astro';
+---
+<Base fuentes={[letra]} {...Astro.props}>
+  <Cabecera />
+  <main id="contenido" tabindex="-1"><slot /></main>
+  <Pie />
+</Base>
