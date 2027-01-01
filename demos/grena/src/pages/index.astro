@@ -38,7 +38,7 @@ const campos = [
     <ul class="panes">{panes.map((p) => <li class="pan" data-pan={p.id}><Image src={foto(p.id)} alt={alt[p.id]} widths={[500, 900, 1300]} sizes="(max-width: 800px) 94vw, 56vw" />
       <div class="nom"><h3>{p.nombre}</h3><span class="pr">{euros(p.precio)}</span><p>{p.texto}</p><p><small>{p.peso[0].toUpperCase() + p.peso.slice(1)}. Lleva {p.alergenos}.</small></p>
         <div class="cuantos" role="group" aria-label={p.nombre}><button type="button" data-d="-1" aria-label={`Quitar ${p.nombre}`} disabled>−</button><output>0</output><button type="button" data-d="1" aria-label={`Añadir ${p.nombre}`}>+</button></div></div></li>)}</ul>
-    <div class="cierra"><div><h3>Tu encargo</h3><ul class="lista" aria-live="polite"><li>Todavía no has elegido pan.</li></ul></div>
+    <div class="cierra" id="tu-encargo"><div><h3>Tu encargo</h3><ul class="lista" aria-live="polite"><li>Todavía no has elegido pan.</li></ul></div>
       <Formulario id="encargar" campos={campos} boton="Encargar" asunto="Encargo para Panadería Greña"><input type="hidden" data-extra="Encargo" /></Formulario></div>
   </div></section>
 

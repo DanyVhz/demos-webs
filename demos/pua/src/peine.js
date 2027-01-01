@@ -5,7 +5,7 @@ import { calma, listo } from './nucleo/movimiento.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const raiz = $('.cita'), horario = JSON.parse(raiz.dataset.agenda), svg = $('.peine svg'), horas = $('.horas'), aviso = $('.listo p'), boton = $('.listo .boton'), peine = $('.peine');
 const estrecho = matchMedia('(max-width: 760px)'), NS = 'http://www.w3.org/2000/svg';
-const dias = proximosDias(horario); let dia = dias.find((d) => puas(horario, d.iso).filter((p) => p.libre).length > 4) || dias[0], serv = servicios[0], sel = null, v = [], P = [], g = {};
+const dias = proximosDias(horario); let dia = dias.find((d) => puas(horario, d.iso).filter((p) => p.libre).length > 4) || dias[0], serv = servicios[0], sel = null, mias = new Set(), v = [], P = [], g = {};
 
 /* ---------- Opciones ---------- */
 $('#op-dia div').innerHTML = dias.map((d) => `<label class="op"><input type="radio" name="dia" value="${d.iso}"${d === dia ? ' checked' : ''}><span>${d.dia.slice(0, 3)} ${d.num}</span></label>`).join('');
@@ -24,7 +24,7 @@ const pua = (p) => { // base fija, punta desplazada por el muelle
   return `M${pt(a, -6)}L${pt(a + w, -6)}Q${pt(a + w, m)} ${pt(a + w - r * .22 + d, L - r)}C${pt(a + w - r * .26 + d * 1.04, L)} ${pt(a + r * .26 + d * 1.04, L)} ${pt(a + r * .22 + d, L - r)}Q${pt(a, m)} ${pt(a, -6)}Z`;
 };
 function monta(cambio) {
-  v = puas(horario, dia.iso); const n = v.length; peine.style.setProperty('--n', n);
+  v = puas(horario, dia.iso).map((p) => mias.has(dia.iso + p.m) ? { ...p, libre: false } : p); const n = v.length; peine.style.setProperty('--n', n);
   const r = svg.getBoundingClientRect(), W = r.width, H = r.height, largo = estrecho.matches ? H : W;
   g = { lomo: estrecho.matches ? Math.min(64, W * .17) : H * .3, L: estrecho.matches ? W * .8 : H * .68 };
   const borde = estrecho.matches ? 20 : 26, paso = (largo - borde * 2) / n, w = Math.min(paso * (estrecho.matches ? .74 : .6), 52);
@@ -51,6 +51,9 @@ function marca() {
 }
 boton.addEventListener('click', (e) => { if (sel === null) { e.preventDefault(); e.stopPropagation(); aviso.textContent = 'Elige primero una púa entera.'; if (!calma) P.forEach((p, i) => { p.vel += Math.sin(i) * 6; }), despierta(); } });
 $('#pedir').comprueba = () => { if (sel !== null) return {}; $('[data-tu]').textContent = 'Te falta elegir hora en el peine.'; return { nombre: 'Antes de enviar, elige una hora en el peine.' }; };
+
+// Cita pedida: sus púas se rompen y dejan de estar libres.
+$('#pedir').addEventListener('enviado', () => { for (let k = 0; k < serv.tramos; k++) mias.add(dia.iso + v[sel + k].m); sel = null; monta(true); });
 
 /* ---------- Muelles ---------- */
 let vivo = false, gsap;

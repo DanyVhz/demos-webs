@@ -27,7 +27,7 @@ function madera() {
 
 export function creaManiqui(canvas, { calma = false } = {}) {
   const R = new T.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
-  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.02;
+  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.02;
   const E = new T.Scene(), pm = new T.PMREMGenerator(R); E.environment = pm.fromScene(new RoomEnvironment(), .04).texture; E.environmentIntensity = .55;
   const cam = new T.PerspectiveCamera(24, 1, 1, 60);
   const sol = new T.DirectionalLight('#fff3dc', 3.1); sol.position.set(-5, 11, 8); sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); sol.shadow.radius = 5; sol.shadow.bias = -.0006; sol.shadow.normalBias = .03; Object.assign(sol.shadow.camera, { left: -5, right: 5, top: 9, bottom: -3, near: 2, far: 28 }); E.add(sol);
@@ -59,12 +59,12 @@ export function creaManiqui(canvas, { calma = false } = {}) {
 
   /* ---------- Estado ---------- */
   const meta = {}, act = {}; for (const n in J) { meta[n] = [0, 0, 0]; act[n] = { p: [0, 0, 0], v: [0, 0, 0] }; }
-  let pose = 'molesta', sel = null, aro = null, giro = .5, vg = 0, girando = false, manual = {}, gesto = 0, sucio = 3, aGiro = null;
+  let pose = 'molesta', sel = null, aro = null, giro = .5, vg = 0, girando = false, manual = {}, gesto = 0, sucio = 3, aGiro = null, calidad = 1, lentos = 0, antes = 0;
   const pon = (n) => { for (const k in meta) meta[k] = (POSES[n][k] || [0, 0, 0]).map((x) => x * g); };
-  const aplica = () => { for (const n in J) { if (manual[n]) J[n].quaternion.slerp(manual[n], .35); else { J[n].quaternion.setFromEuler(J[n].rotation.set(...act[n].p)); } } };
+  const aplica = () => { for (const n in J) { if (manual[n]) { if (J[n].quaternion.angleTo(manual[n]) > .002) { J[n].quaternion.slerp(manual[n], .35); sucio = Math.max(sucio, 1); } } else { J[n].quaternion.setFromEuler(J[n].rotation.set(...act[n].p)); } } };
   const aro3d = (n) => { aro?.removeFromParent(); aro = null; if (!n) return; const r = J[n].userData.r || .2, q = { cintura: [1.45, .09], cuello: [1.35, .07] }[n] || [1.28, .065]; aro = new T.Mesh(new T.CylinderGeometry(r * q[0], r * q[0], r * 1.05, 40, 1, true), banda); aro.material.side = T.DoubleSide; aro.castShadow = true; J[n].add(aro); };
 
-  function mide() { const c = canvas.getBoundingClientRect(); if (!c.width) return; R.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.75 : 2)); R.setSize(c.width, c.height, false); cam.aspect = c.width / c.height; const alto = 8.3, ancho = 5.4, d = Math.max(alto / 2, ancho / 2 / cam.aspect) / Math.tan(cam.fov / 2 * g); cam.position.set(0, 4.5, d + 1); cam.lookAt(0, 3.62, 0); cam.updateProjectionMatrix(); sucio = 3; }
+  function mide() { const c = canvas.getBoundingClientRect(); if (!c.width) return; R.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 800 ? 1.75 : 2) * calidad); R.setSize(c.width, c.height, false); cam.aspect = c.width / c.height; const alto = 8.3, ancho = 5.4, d = Math.max(alto / 2, ancho / 2 / cam.aspect) / Math.tan(cam.fov / 2 * g); cam.position.set(0, 4.5, d + 1); cam.lookAt(0, 3.62, 0); cam.updateProjectionMatrix(); sucio = 3; }
   const ro = new ResizeObserver(mide); ro.observe(canvas); mide();
 
   function paso(dt) {
@@ -77,12 +77,14 @@ export function creaManiqui(canvas, { calma = false } = {}) {
     }
     if (aGiro !== null && !girando) { giro += (aGiro - giro) * (calma ? 1 : Math.min(1, dt * 5)); mov = true; if (Math.abs(aGiro - giro) < .002) aGiro = null; }
     if (!girando && Math.abs(vg) > .0004) { giro += vg; vg *= .94; mov = true; }
-    if (Object.keys(manual).length) mov = true;
     if (!mov) return false;
     raiz.rotation.y = giro; cuerpo.position.y = 0; aplica(); raiz.updateMatrixWorld(true);
     // los pies siempre tocan el suelo
     let min = 9; for (const k of ['tobilloD', 'tobilloI']) for (const z of [-.16, .2, .58]) min = Math.min(min, J[k].localToWorld(V(0, -.24, z)).y); cuerpo.position.y = -min; raiz.updateMatrixWorld(true);
-    R.render(E, cam); return true;
+    R.render(E, cam);
+    // Si el equipo no llega, menos resolución antes que tirones.
+    const t = performance.now(), d = t - antes; antes = t; if (d < 250) { lentos = d > 30 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 8 && calidad > .5) { calidad = Math.max(.5, calidad - .25); lentos = 0; mide(); R.render(E, cam); } }
+    return true;
   }
 
   /* ---------- Tocar y mover ---------- */

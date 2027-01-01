@@ -17,6 +17,10 @@ export const faltan = (caja) => caja.filter((x) => !x).length;
 export const cambia = (caja, n) => { const d = caja.filter(Boolean).slice(0, n); return [...d, ...Array(n - d.length).fill(null)]; };
 export const sorpresa = (caja, azar = Math.random) => { const r = [...caja]; for (let i = 0; i < r.length; i++) if (!r[i]) { const libres = sabores.filter((s) => !r.includes(s.id)), de = libres.length ? libres : sabores; r[i] = de[Math.floor(azar() * de.length)].id; } return r; };
 export function resumen(caja) { const n = {}; for (const id of caja) if (id) n[id] = (n[id] || 0) + 1; return Object.entries(n).map(([id, c]) => `${c} ${nom(id)}`).join(', '); }
+// Lo guardado en el navegador se revisa: tamaños, sabores y largo de la dedicatoria.
+const vale = (c, hueco) => Array.isArray(c) && c.length in tamanos && c.every((id) => (hueco && id === null) || sabores.some((s) => s.id === id));
+export const limpia = (d) => d && ({ caja: vale(d.caja, true) ? d.caja : Array(6).fill(null), para: String(d.para || '').slice(0, 28), pedido: (Array.isArray(d.pedido) ? d.pedido : []).filter((p) => vale(p?.caja)).slice(0, 20).map((p) => ({ caja: p.caja, para: String(p.para || '').slice(0, 28) })) });
+export const total = (pedido) => pedido.reduce((s, p) => s + tamanos[p.caja.length], 0);
 // Se hornea para el día siguiente. Después de las 18:00, para el otro.
 export function dias(h, ahora = new Date(), cuantos = 8) {
   const a = enZona(ahora, h.zona), r = [];

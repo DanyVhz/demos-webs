@@ -1,5 +1,6 @@
 import { zonas } from './zonas.js';
 import { calma, listo } from './nucleo/movimiento.js';
+import { hayGPU } from './nucleo/gpu.js';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const ficha = $('.ficha'), select = $('#pedir').elements.zona, figura = $('.figura');
 let m = null, zona = null, enPaso = null;
@@ -15,6 +16,7 @@ $('.chips').addEventListener('click', (e) => { const b = e.target.closest('[data
 
 // El 3D llega después de pintar la página. Mientras tanto, o si falla, se ve la imagen.
 async function enciende() {
+  if (!hayGPU()) return;
   try {
     const { creaManiqui } = await import('./maniqui.js');
     m = creaManiqui(figura.querySelector('canvas'), { calma }); m.inicia(); if (zona) { m.pose('recto', true); m.marca(zona.junta); }

@@ -18,6 +18,25 @@ export default {
     ],
   },
 
+  // Tienda con cesta y pedido. El pedido llega por donde diga `formulario.destino` en negocio.js.
+  // No cobra en la web: el cliente paga como indiques en `pago`. Sin productos, la sección no sale.
+  tienda: {
+    titulo: 'Listas para llevarte',
+    texto: 'Piezas que ya hemos arreglado. Las apartamos dos días a tu nombre.',
+    productos: [
+      // id: no lo cambies cuando la web esté publicada. quedan: unidades; bórralo si no hay límite, 0 = agotado.
+      // Con foto: importa la imagen arriba (import flexo from './img/flexo.jpg') y pon foto: flexo, alt: 'Flexo negro sobre una mesa'
+      { id: 'flexo', nombre: 'Flexo de brazo', detalle: 'Cable e interruptor nuevos', precio: 48, opciones: { nombre: 'Color', valores: ['Negro', 'Verde'] }, quedan: 3 },
+      { id: 'radio', nombre: 'Radio de válvulas', detalle: 'Revisada y con entrada auxiliar', precio: 135, quedan: 1 },
+      { id: 'taburete', nombre: 'Taburete de taller', detalle: 'Asiento encolado y barniz al agua', precio: 39.5 },
+    ],
+    entrega: { recogida: 'Recoger en el taller', envio: { texto: 'Envío a domicilio', precio: 7.5, gratisDesde: 120 } },
+    minimo: 0,
+    // solo: 'recogida' o 'envio' enseña esa forma de pago solo con esa entrega
+    pago: [{ texto: 'Tarjeta o efectivo al recoger', solo: 'recogida' }, 'Bizum', 'Transferencia'],
+    boton: 'Hacer pedido',
+  },
+
   pasos: {
     titulo: 'Cómo funciona',
     lista: [

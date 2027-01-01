@@ -27,7 +27,7 @@ const campos = [
     <ul>{cafes.map((c) => <li><h3>{c.nombre}</h3><span class="p">{euros(c.precio)}</span><p>{c.texto}</p><button type="button" data-ver={c.leche}>Prepararlo en la taza</button></li>)}</ul></div></section>
 
   <section class="bolsa" id="bolsa"><Image class="foto" src={foto} alt="Bolsa de papel kraft con granos de café tostado al lado" widths={[900, 1500, 2240]} sizes="100vw" />
-    <div class="caja"><h2>Llévate el grano</h2><p>{bolsa.nombre}. Tostado la semana en la que lo compras.</p><fieldset class="ops"><legend>Cómo lo quieres</legend>{moliendas.map((m, i) => <label class="op"><input type="radio" name="molienda" value={m} checked={!i} /><span>{m}</span></label>)}</fieldset><button class="boton" type="button" data-bolsa>Añadir, {euros(bolsa.precio)}</button></div></section>
+    <div class="caja"><h2>Llévate el grano</h2><p>{bolsa.nombre}. Tostado la semana en la que lo compras.</p><fieldset class="ops"><legend>Cómo lo quieres</legend>{moliendas.map((m, i) => <label class="op"><input type="radio" name="molienda" value={m} checked={!i} /><span>{m}</span></label>)}</fieldset><button class="boton" type="button" data-bolsa>Añadir por {euros(bolsa.precio)}</button></div></section>
 
   <section class="calma"><Image src={mesa} alt="Café recién hecho junto a un molinillo antiguo y un saco de granos" widths={[800, 1672]} sizes="100vw" /><div class="ancho"><h2>Siéntate un rato</h2><p>Hay enchufes entre semana. Los sábados guardamos los portátiles y dejamos las mesas para hablar.</p></div></section>
 

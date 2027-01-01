@@ -12,7 +12,7 @@ const campos = [
   { id: 'dia', etiqueta: 'Qué día la recoges', tipo: 'select', opciones: [], obligatorio: true, falta: 'Elige un día.' },
   { id: 'nombre', etiqueta: 'A nombre de', tipo: 'text', autocomplete: 'name', obligatorio: true, ancho: 'medio' },
   { id: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', autocomplete: 'tel', obligatorio: true, ancho: 'medio' },
-  { id: 'nota', etiqueta: 'Algo que debamos saber', tipo: 'area' },
+  { id: 'nota', etiqueta: 'Algo que debamos saber', tipo: 'textarea', filas: 2 },
 ];
 ---
 <Pagina portada titulo={`${negocio.nombre}. ${negocio.lema}`}>
@@ -24,7 +24,7 @@ const campos = [
       <button class="tapa" type="button" tabindex="-1" aria-label="Abrir la caja"><small></small><b></b></button></div></div>
     <ul class="sabores" aria-label="Sabores">{sabores.map((s) => <li><button type="button" data-sabor={s.id} aria-label={`Meter ${s.nombre} en la caja`}><Image src={foto(s.id)} alt="" widths={[260, 420]} sizes="(max-width: 860px) 33vw, 16vw" loading="eager" />{s.nombre}</button></li>)}</ul>
     <div class="haz"><p class="falta" role="status" data-falta>Toca una cookie y cae en la caja.</p>
-      <fieldset class="tam"><legend class="oculto">Tamaño de la caja</legend>{Object.entries(tamanos).map(([n, p]) => <label><input type="radio" name="tam" value={n} checked={n === '6'} /><span>De {n}, {euros(p)}</span></label>)}</fieldset>
+      <fieldset class="tam"><legend class="oculto">Tamaño de la caja</legend>{Object.entries(tamanos).map(([n, p]) => <label><input type="radio" name="tam" value={n} checked={n === '6'} /><span>De {n} por {p}&nbsp;€</span></label>)}</fieldset>
       <div class="para"><label for="para">Dedicatoria en la tapa (opcional)</label><input id="para" maxlength="28" autocomplete="off" /></div>
       <div class="ir"><button class="boton" type="button" data-anade>Añadir al pedido</button><button class="boton claro" type="button" data-sorpresa>Sorpréndeme</button></div><p class="hecho" role="status" data-hecho></p></div>
   </div></section>

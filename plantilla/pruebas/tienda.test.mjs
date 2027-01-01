@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { calcula, cambia, caben, clave, limpia, resumen, euros, pagos } from '../src/nucleo/tienda.js';
+import { memoria } from '../src/nucleo/cesta.js';
+import { redacta } from '../src/nucleo/mensaje.js';
+const t = { productos: [{ id: 'a', nombre: 'Flexo', precio: 19.99, opciones: { nombre: 'Color', valores: ['Negro', 'Verde'] }, quedan: 3 }, { id: 'b', nombre: 'Radio', precio: 135 }], entrega: { envio: { texto: 'Envío', precio: 7.5, gratisDesde: 120 } }, minimo: 30 };
+test('suma sin errores de decimales', () => { const r = calcula(t, { 'a|Negro': 3 }); assert.equal(r.total, 59.97); assert.equal(r.faltaMinimo, 0); });
+test('avisa de lo que falta para el mínimo', () => assert.equal(calcula(t, { 'a|Negro': 1 }).faltaMinimo, 10.01));
+test('envío, y gratis desde su importe', () => { assert.equal(calcula(t, { 'a|Verde': 1 }, true).total, 27.49); assert.equal(calcula(t, { 'b|': 1 }, true).envio, 0); assert.equal(calcula(t, {}, true).total, 0); });
+test('las existencias se reparten entre opciones', () => { let c = cambia(t, {}, clave('a', 'Negro'), 2); c = cambia(t, c, clave('a', 'Verde'), 5); assert.deepEqual(c, { 'a|Negro': 2, 'a|Verde': 1 }); assert.equal(caben(t, c, 'a'), 0); });
+test('quitar la última borra la línea', () => assert.deepEqual(cambia(t, { 'b|': 1 }, 'b|', -1), {}));
+test('limpia lo guardado que ya no vale', () => assert.deepEqual(limpia(t, { 'a|Azul': 1, 'z|': 2, 'a|Negro': 9, 'b|': -1, 'b|x': 1 }), { 'a|Negro': 3 }));
+test('resumen legible en varias líneas', () => assert.equal(resumen(calcula(t, { 'a|Negro': 1 }, true), true), '1 × Flexo, negro: 19,99 €\nEnvío: 7,50 €\nTotal: 27,49 €'));
+test('pagos según la entrega', () => { const p = { pago: [{ texto: 'Al recoger', solo: 'recogida' }, 'Bizum'] }; assert.deepEqual(pagos(p, true), ['Bizum']); assert.deepEqual(pagos(p, false), ['Al recoger', 'Bizum']); });
+test('miles con punto', () => assert.equal(euros(1234.5), '1.234,50 €'));
+test('memoria: guarda, caduca y aguanta basura', () => {
+  const s = {}, donde = { getItem: (k) => s[k] ?? null, setItem: (k, v) => { s[k] = v; }, removeItem: (k) => delete s[k] }; let h = 0;
+  const m = memoria('x', (v) => v, { donde, ahora: () => h }); m.pon({ a: 1 }); assert.deepEqual(m.lee(), { a: 1 }); h = 25 * 36e5; assert.equal(m.lee(), null); s.x = '{roto'; assert.equal(m.lee(), null);
+  assert.equal(memoria('x', (v) => v, { donde: null }).lee(), null);
+});
+test('el mensaje respeta las líneas del pedido', () => assert.equal(redacta('Pedido', [['Pedido', '1 × A\nTotal: 2 €'], ['Nombre', 'Ana']]), 'Pedido\nPedido:\n1 × A\nTotal: 2 €\nNombre: Ana'));

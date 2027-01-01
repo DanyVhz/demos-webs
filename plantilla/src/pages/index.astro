@@ -2,10 +2,11 @@
 import { Image } from 'astro:assets';
 import Pagina from '../Pagina.astro';
 import Formulario from '../nucleo/Formulario.astro';
+import Tienda from '../nucleo/Tienda.astro';
 import Visita from '../secciones/Visita.astro';
 import negocio from '../negocio.js';
 import c from '../contenido.js';
-const { portada, servicios, pasos, galeria, sobre, opiniones, preguntas, contacto } = c;
+const { portada, servicios, tienda, pasos, galeria, sobre, opiniones, preguntas, contacto } = c;
 ---
 <Pagina portada titulo={`${negocio.nombre}. ${negocio.lema}`}>
   <div class="ancho portada">
@@ -17,6 +18,8 @@ const { portada, servicios, pasos, galeria, sobre, opiniones, preguntas, contact
     <div><h2 data-mov="lineas">{servicios.titulo}</h2><p>{servicios.texto}</p></div>
     <ul>{servicios.lista.map((s) => <li><h3>{s.nombre}</h3><span class="precio">{s.precio}</span><p>{s.detalle}</p></li>)}</ul>
   </div></section>}
+
+  {tienda?.productos?.length > 0 && <Tienda tienda={tienda} />}
 
   {pasos?.lista?.length > 0 && <section class="pasos"><div class="ancho"><h2 data-mov="lineas">{pasos.titulo}</h2>
     <ol>{pasos.lista.map((p) => <li><h3>{p.titulo}</h3><p>{p.texto}</p></li>)}</ol>

@@ -1,11 +1,12 @@
 import { platos, menu } from './carta.js';
 import { cambia, euros, palotes, resumen, total, unidades } from './comanda.js';
 import { tramosDe, enZona } from './nucleo/horario.js';
+import { memoria } from './nucleo/cesta.js';
 import { calma } from './nucleo/movimiento.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const guarda = { lee() { try { return JSON.parse(localStorage.getItem('quisquilla')) || {}; } catch { return {}; } }, pon(c) { try { localStorage.setItem('quisquilla', JSON.stringify(c)); } catch { /* sin memoria, sigue funcionando */ } } };
-let comanda = Object.fromEntries(Object.entries(guarda.lee()).filter(([id, n]) => platos.some((p) => p.id === id) && n > 0 && n <= 20));
+const mem = memoria('quisquilla:comanda', (c) => Object.fromEntries(Object.entries(c || {}).filter(([id, n]) => platos.some((p) => p.id === id) && Number.isInteger(n) && n > 0 && n <= 20)));
+let comanda = mem.lee() || {};
 
 /* ---------- Comanda ---------- */
 const lista = $('.comanda ol'), suma = $('.comanda .suma'), vacia = $('.comanda .vacia'), borra = $('.comanda .borra'), estado = $('.comanda [role=status]'), barra = $('.barra');
@@ -24,7 +25,7 @@ function pinta(nueva) {
   const r = resumen(comanda, platos);
   $('.lleva').textContent = r ? `Apuntado: ${r}.` : 'Si ya has pedido arriba, la comanda va con la reserva.';
   $('[data-extra]').value = r;
-  guarda.pon(comanda);
+  mem.pon(comanda);
 }
 function mueve(id, d) {
   const antes = comanda[id] || 0; comanda = cambia(comanda, id, d); pinta(d > 0 && !antes ? id : null);
@@ -84,6 +85,7 @@ const f = $('#reservar'), horario = JSON.parse($('[data-horario]').dataset.horar
 const aMin = (h) => { const [a, b] = h.split(':'); return a * 60 + +b; };
 dia.min = enZona(new Date(), horario.zona).iso;
 const libres = (iso) => { const a = enZona(new Date(), horario.zona); return todas.filter((h) => tramosDe(horario, iso).some((t) => aMin(h) >= t.abre && aMin(h) <= t.cierra - 60) && !(iso === a.iso && aMin(h) < a.minutos + 30)); };
+f.addEventListener('enviado', () => { comanda = {}; pinta(); });
 dia.addEventListener('change', () => { const antes = hora.value, l = dia.value ? libres(dia.value) : todas; hora.replaceChildren(new Option(l.length ? 'Elige una opción' : 'Ese día no hay hueco', ''), ...l.map((h) => new Option(h))); if (l.includes(antes)) hora.value = antes; });
 f.comprueba = (v) => {
   if (!v.fecha) return {};

@@ -29,18 +29,21 @@ export function creaRemolino(cv, src) {
   const img = new Image(); img.onload = () => { gl.bindTexture(gl.TEXTURE_2D, foto); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img); lista = true; }; img.src = src;
   const da = (n, sal, A, B, k = [0, 0, 0, 0], q = [0, 0, 0, 0]) => { const r = P[n]; gl.useProgram(r.p); gl.bindFramebuffer(gl.FRAMEBUFFER, sal ? sal.f : null); const w = sal ? sal.n : cv.width; gl.viewport(0, 0, w, w); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, A); gl.uniform1i(r.u.A, 0); if (B) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, B); gl.uniform1i(r.u.B, 1); } const N = n === 'pinta' ? 384 : 128; gl.uniform2f(r.u.px, 1 / N, 1 / N); gl.uniform4fv(r.u.k, k); gl.uniform4fv(r.u.q, q); gl.drawArrays(gl.TRIANGLES, 0, 3); };
   da('inicio', T.a, foto, null, [0, 0, 0, 0]);
-  let meta = 0, dentro = 0, fase = 0, quieto = 0;
+  let vueltas = 14, lentos = 0, meta = 0, dentro = 0, fase = 0, quieto = 0;
   const empuja = (x, y, vx, vy, r = .006) => { da('gota', V.b, V.a.t, null, [x, y, r, 0], [vx, vy, 0, 0]); V.gira(); quieto = 0; };
   return {
     lista: () => lista, empuja, leche(m) { meta = m; if (m < dentro) dentro = m; quieto = 0; },
     gira(f) { for (let i = 0; i < 8; i++) { const a = i / 8 * 6.283, r = .25; empuja(.5 + Math.cos(a) * r, .5 + Math.sin(a) * r, -Math.sin(a) * f, Math.cos(a) * f, .012); } },
     paso(dt) {
-      if (!lista || quieto > 9) return false; quieto += dt; dt = Math.min(dt, .03);
+      if (!lista || quieto > 9) return false; quieto += dt;
+      // Si el equipo no llega, menos cálculo y menos resolución antes que tirones.
+      if (dt < .25) { lentos = dt > .03 ? lentos + 1 : Math.max(0, lentos - 1); if (lentos > 8 && vueltas > 6) { vueltas -= 4; lentos = 0; cv.width = cv.height = Math.round(cv.width * .72); } }
+      dt = Math.min(dt, .03);
       if (dentro < meta - .004) { // cae un chorro fino que da vueltas
         const d = Math.min(meta - dentro, dt * .42); dentro += d; fase += dt * 3.4; const r = .11 + .07 * Math.sin(fase * .6), x = .5 + Math.cos(fase) * r, y = .5 + Math.sin(fase) * r; quieto = 0;
         da('gota', T.b, T.a.t, null, [x, y, .0016, 1], [0, 0, d * 34, 0]); T.gira(); empuja(x, y, -Math.sin(fase) * .22, Math.cos(fase) * .22, .004);
       }
-      da('lleva', V.b, V.a.t, V.a.t, [dt, Math.exp(-dt * .75), 0, 0]); V.gira(); da('diver', D, V.a.t); for (let i = 0; i < 14; i++) { da('presion', Q.b, Q.a.t, D.t); Q.gira(); } da('resta', V.b, Q.a.t, V.a.t); V.gira();
+      da('lleva', V.b, V.a.t, V.a.t, [dt, Math.exp(-dt * .75), 0, 0]); V.gira(); da('diver', D, V.a.t); for (let i = 0; i < vueltas; i++) { da('presion', Q.b, Q.a.t, D.t); Q.gira(); } da('resta', V.b, Q.a.t, V.a.t); V.gira();
       da('tinta', T.b, T.a.t, V.a.t, [dt, Math.min(1, dt * .16), meta, Math.min(1, dt * (dentro >= meta - .004 ? .34 : 0) + (meta < .02 ? dt * 1.2 : 0))]); T.gira();
       da('pinta', null, T.a.t, foto); return true;
     },

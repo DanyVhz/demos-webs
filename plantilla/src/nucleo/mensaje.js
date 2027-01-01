@@ -11,6 +11,6 @@ export function error(campo, valor) {
 }
 
 export function redacta(asunto, pares) {
-  return [asunto, ...pares.filter(([, v]) => String(v ?? '').trim()).map(([k, v]) => `${k}: ${String(v).trim()}`)].join('\n');
+  return [asunto, ...pares.filter(([, v]) => String(v ?? '').trim()).map(([k, v]) => { const t = String(v).trim(); return t.includes('\n') ? `${k}:\n${t}` : `${k}: ${t}`; })].join('\n');
 }
 export const enlaceWhatsapp = (numero, texto) => `https://wa.me/${String(numero).replace(/\D/g, '')}?text=${encodeURIComponent(texto)}`;

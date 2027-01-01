@@ -38,6 +38,15 @@
   .casilla .error { grid-column: 1 / -1; }
   .aviso { padding: 14px 16px; border: 1.5px solid currentColor; } .aviso[data-tipo=mal] { color: var(--mal, #b3261e); }
 
+  .aviso a { font-weight: 600; }
+  .recibo { border: 2px solid; border-radius: var(--radio-recibo, 14px); padding: clamp(20px, 3vw, 36px); } .recibo h3 { font-size: clamp(1.4rem, 2.4vw, 2rem); } .recibo h3 + p { margin-top: 10px; } .recibo:focus { outline: none; }
+  .recibo dl { margin-top: 20px; } .recibo dl > div { padding: 11px 0; border-top: 1px solid color-mix(in srgb, currentColor 30%, transparent); } .recibo dt { font-weight: 600; } .recibo dd { white-space: pre-line; overflow-wrap: anywhere; } .recibo .boton { margin-top: 18px; }
+
+  .barra-pedido { position: fixed; z-index: 40; right: clamp(12px, 2vw, 28px); bottom: calc(clamp(12px, 2vw, 28px) + env(safe-area-inset-bottom)); display: flex; justify-content: space-between; align-items: center; gap: 22px; min-height: 58px; padding: 12px 22px; background: var(--barra, var(--acento)); color: var(--sobre-barra, var(--sobre-acento)); text-decoration: none; border-radius: var(--radio, 0); box-shadow: 0 10px 30px -8px rgb(0 0 0 / .45); } .barra-pedido b { text-decoration: underline; text-underline-offset: 4px; }
+  @media (max-width: 700px) { .barra-pedido { left: 12px; right: 12px; } }
+
+  .visita dd { white-space: nowrap; font-variant-numeric: tabular-nums; }
+
   .concepto { background: var(--tinta); color: var(--papel); font-size: .9rem; line-height: 1.4; padding: 9px var(--margen); text-align: center; }
 
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }

@@ -30,6 +30,17 @@ Si falta un dato, escribe "pendiente". No lo inventes.
 - Opiniones reales que se puedan enlazar:
 - ¿Quién ha dado permiso para salir en las fotos?
 
+## Si va a vender desde la web
+- Lista de productos: nombre, detalle, precio con IVA, opciones y unidades:
+- Foto de cada producto:
+- Alérgenos, si es comida (por escrito, producto a producto):
+- Recogida, envío o las dos. Zona y precio del envío:
+- Pedido mínimo:
+- Cómo cobra (Bizum, transferencia, al recoger…):
+- Con cuánta antelación hay que pedir:
+- Condiciones de cambio y devolución:
+- Quién lee los pedidos y cada cuánto:
+
 ## Datos legales (obligatorios para publicar)
 - Nombre completo o razón social:
 - NIF:

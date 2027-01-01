@@ -4,7 +4,7 @@ Todo lo necesario para hacer webs de negocios pequeños: una plantilla, seis dem
 
 | Carpeta | Qué es |
 |---|---|
-| `plantilla/` | La base. Se copia para cada cliente, no se edita para uno solo |
+| `plantilla/` | La base, con tienda, cesta y pedidos. Se copia para cada cliente, no se edita para uno solo |
 | `demos/quisquilla` | Taberna. El camarero apunta la comanda en el mantel y se reserva con ella |
 | `demos/pua` | Barbería. La agenda es un peine y cada púa es una hora |
 | `demos/bisagra` | Fisioterapia. Maniquí 3D para señalar dónde molesta |

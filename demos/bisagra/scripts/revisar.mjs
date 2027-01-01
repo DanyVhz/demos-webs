@@ -20,6 +20,17 @@ if (negocio.formulario.destino === 'demo') anota('El formulario está en modo de
 if (negocio.formulario.destino === 'servicio' && !/^https:\/\//.test(negocio.formulario.url)) fallos.push('El formulario necesita una url https en formulario.url.');
 if (negocio.formulario.destino === 'whatsapp' && !/^\d{10,15}$/.test(negocio.whatsapp)) fallos.push('whatsapp debe llevar solo cifras, con prefijo de país.');
 
+// Tienda: los errores de precio se pagan caros.
+const { default: contenido } = await import('../src/contenido.js').catch(() => ({ default: null })), tienda = contenido?.tienda;
+if (tienda?.productos?.length) {
+  const vistos = new Set();
+  for (const p of tienda.productos) {
+    if (!p.id || vistos.has(p.id) || /\|/.test(p.id)) fallos.push(`Tienda: el id "${p.id}" falta, se repite o lleva |.`); vistos.add(p.id);
+    if (!(typeof p.precio === 'number' && p.precio > 0)) fallos.push(`Tienda: el precio de "${p.nombre}" debe ser un número mayor que 0, con punto: 12.5`);
+  }
+  if (!tienda.entrega?.recogida && !tienda.entrega?.envio) fallos.push('Tienda: indica entrega.recogida, entrega.envio o las dos.');
+}
+
 // 2. Páginas
 const base = (process.env.BASE || new URL(negocio.url).pathname).replace(/\/$/, '');
 const ids = new Map(html.map((f) => [f, new Set([...fs.readFileSync(f, 'utf8').matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]))]));

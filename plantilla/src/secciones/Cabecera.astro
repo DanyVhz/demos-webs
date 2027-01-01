@@ -5,6 +5,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
 const c = contenido;
 const enlaces = [
   c.servicios?.lista?.length && ['#servicios', c.servicios.titulo],
+  c.tienda?.productos?.length && ['#tienda', 'Tienda'],
   c.galeria?.fotos?.length && ['#galeria', c.galeria.titulo],
   c.sobre?.texto?.length && ['#sobre', c.sobre.titulo],
   ['#visita', 'Horario y dirección'],

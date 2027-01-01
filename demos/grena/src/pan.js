@@ -1,4 +1,5 @@
-import { panes, hornadas, proxima, diasDeEncargo, horasDeRecogida, textoDia, euros, total } from './hornadas.js';
+import { panes, hornadas, proxima, diasDeEncargo, horasDeRecogida, textoDia, euros, total, limpia } from './hornadas.js';
+import { memoria, barraPedido } from './nucleo/cesta.js';
 import { enZona } from './nucleo/horario.js';
 import { listo } from './nucleo/movimiento.js';
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -14,20 +15,30 @@ function horno() {
 horno(); setInterval(horno, 60000);
 
 /* ---------- Encargo ---------- */
-let cesta = {}; const f = $('#encargar'), dia = f.elements.dia, hora = f.elements.hora;
-const opciones = (sel, l, vacio) => { const a = sel.value; sel.replaceChildren(new Option(vacio, ''), ...l.map(([v, t]) => new Option(t, v))); if (l.some(([v]) => v === a)) sel.value = a; };
-opciones(dia, diasDeEncargo(h).map((d) => [mayus(textoDia(d)), mayus(textoDia(d))]), 'Elige un día'); const iso = () => diasDeEncargo(h).find((d) => mayus(textoDia(d)) === dia.value);
-const horas = () => { const d = iso(), l = d ? horasDeRecogida(h, d, cesta) : []; opciones(hora, l.map((x) => [x, x]), !d ? 'Antes, elige el día' : l.length ? 'Elige una hora' : 'Ese día no sale todo lo que pides'); };
+const mem = memoria('grena', limpia), f = $('#encargar'), dia = f.elements.dia, hora = f.elements.hora, barra = barraPedido($('.cierra'), { uno: 'pieza', varios: 'piezas', rotulo: 'Ver encargo' });
+let cesta = mem.lee() || {};
+const opciones = (sel, l, vacio) => { const a = sel.value; if (sel.options.length === l.length + 1 && sel.options[0].text === vacio && l.every((v, i) => sel.options[i + 1].value === v)) return; sel.replaceChildren(new Option(vacio, ''), ...l.map((t) => new Option(t))); if (l.includes(a)) sel.value = a; };
+const nombres = () => diasDeEncargo(h).map((d) => [d, mayus(textoDia(d))]), iso = () => nombres().find(([, t]) => t === dia.value)?.[0];
+const horas = () => { opciones(dia, nombres().map(([, t]) => t), 'Elige un día'); const d = iso(), l = d ? horasDeRecogida(h, d, cesta) : []; opciones(hora, l, !d ? 'Antes, elige el día' : l.length ? 'Elige una hora' : 'Ese día no sale todo lo que pides'); };
+function pinta() {
+  const l = Object.entries(cesta).map(([k, v]) => [panes.find((p) => p.id === k), v]), t = euros(total(cesta));
+  for (const c of $$('[data-pan]')) { const n = cesta[c.dataset.pan] || 0; $('output', c).textContent = n; $('[data-d="-1"]', c).disabled = !n; $('[data-d="1"]', c).disabled = n > 19; }
+  $('.lista').innerHTML = l.length ? l.map(([p, v]) => `<li><span>${v} × ${p.nombre}</span><span>${euros(p.precio * v)}</span></li>`).join('') + `<li class="t"><span>Total</span><span>${t}</span></li>` : '<li>Todavía no has elegido pan.</li>';
+  $('[data-extra]').value = l.length ? l.map(([p, v]) => `${v} × ${p.nombre}`).join('\n') + `\nTotal: ${t}` : '';
+  barra(l.reduce((s, [, v]) => s + v, 0), t); mem.pon(cesta); horas();
+}
 dia.addEventListener('change', horas);
 $('.panes').addEventListener('click', (e) => {
   const b = e.target.closest('[data-d]'); if (!b) return; const c = b.closest('[data-pan]'), id = c.dataset.pan, n = Math.max(0, Math.min(20, (cesta[id] || 0) + Number(b.dataset.d)));
-  if (n) cesta[id] = n; else delete cesta[id]; $('output', c).textContent = n; $('[data-d="-1"]', c).disabled = !n; if (!n && b.dataset.d === '-1') $('[data-d="1"]', c).focus();
-  const l = Object.entries(cesta).map(([k, v]) => [panes.find((p) => p.id === k), v]);
-  $('.lista').innerHTML = l.length ? l.map(([p, v]) => `<li><span>${v} × ${p.nombre}</span><span>${euros(p.precio * v)}</span></li>`).join('') + `<li class="t"><span>Total</span><span>${euros(total(cesta))}</span></li>` : '<li>Todavía no has elegido pan.</li>';
-  $('[data-extra]').value = l.length ? l.map(([p, v]) => `${v} ${p.nombre}`).join(', ') + `. ${euros(total(cesta))}` : ''; horas();
+  if (n) cesta[id] = n; else delete cesta[id]; pinta(); if (b.disabled) $('button:not(:disabled)', c).focus({ preventScroll: true });
 });
-horas();
-f.comprueba = () => Object.keys(cesta).length ? {} : { nombre: 'Antes, añade algún pan a tu encargo.' };
+pinta(); setInterval(horas, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) { horno(); horas(); } });
+f.comprueba = (v) => {
+  horas(); if (!Object.keys(cesta).length) return { general: { texto: 'Todavía no has elegido pan.', enlace: '#encargo', rotulo: 'Ver los panes' } };
+  if (v.dia && !iso()) return { dia: 'El encargo para ese día ya está cerrado. Elige otro.' };
+  return v.hora && !horasDeRecogida(h, iso(), cesta).includes(v.hora) ? { hora: 'A esa hora no estará todo. Elige otra.' } : {};
+};
+f.addEventListener('enviado', () => { cesta = {}; pinta(); });
 
 /* ---------- La greña: un tajo que se abre hasta enseñar la miga ---------- */
 const tajo = $('.corte'), escena = $('.escena', tajo), dentro = $('.dentro', tajo), linea = $('.filo path', tajo);

@@ -1,8 +1,10 @@
-import { sabores, tamanos, euros, mete, saca, faltan, cambia, sorpresa, resumen, dias } from './caja.js';
+import { sabores, tamanos, euros, mete, saca, faltan, cambia, sorpresa, resumen, dias, limpia, total } from './caja.js';
+import { memoria, barraPedido } from './nucleo/cesta.js';
 import { calma, listo } from './nucleo/movimiento.js';
 const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
 const caja = $('.caja'), huecos = $$('.hueco'), tapa = $('.tapa'), urls = JSON.parse(caja.dataset.cookies), nombre = (id) => sabores.find((s) => s.id === id).nombre;
-let c = Array(6).fill(null), pedido = [], gsap = null, cierre = 0, cerrada = false;
+const mem = memoria('pepita', limpia), guardado = mem.lee(), barra = barraPedido($('#pide'), { uno: 'caja', varios: 'cajas' });
+let c = guardado?.caja || Array(6).fill(null), pedido = guardado?.pedido || [], gsap = null, cierre = 0, cerrada = false;
 const falta = $('[data-falta]'), para = $('#para'), hecho = $('[data-hecho]');
 
 function pinta(vacia = false) {
@@ -11,7 +13,7 @@ function pinta(vacia = false) {
   falta.textContent = f === n ? (vacia ? 'Caja nueva, lista para llenar.' : 'Toca una cookie y cae en la caja.') : f ? `${f === 1 ? 'Te falta' : 'Te faltan'} ${f} para cerrarla.` : 'Caja completa. Toca la tapa para abrirla.';
   for (const b of $$('[data-sabor]')) b.setAttribute('aria-disabled', String(!f)); $('[name=tam][value="' + n + '"]').checked = true; rotula();
 }
-function rotula() { const t = para.value.trim(); tapa.children[0].textContent = t ? '' : 'Hecha por ti en'; tapa.children[1].textContent = t || 'Pepita'; }
+function rotula() { const t = para.value.trim(); tapa.children[0].textContent = t ? '' : 'Hecha por ti en'; tapa.children[1].textContent = t || 'Pepita'; mem.pon({ caja: c, para: para.value, pedido }); }
 function cierra(si) {
   clearTimeout(cierre); if (si === cerrada) return; cerrada = si; tapa.tabIndex = si ? 0 : -1; tapa.style.pointerEvents = si ? 'auto' : 'none';
   if (gsap) { gsap.killTweensOf([tapa, caja]); if (si) { tapa.style.visibility = 'visible'; gsap.to(tapa, { rotationX: 0, duration: .75, ease: 'bounce.out', startAt: { rotationX: 96 }, onComplete: () => tapa.classList.add('cerrada') }); gsap.fromTo(caja, { y: 0 }, { y: 8, duration: .1, delay: .27, yoyo: true, repeat: 1 }); } else { tapa.classList.remove('cerrada'); gsap.to(tapa, { rotationX: 96, duration: .45, ease: 'power2.in', onComplete: () => { tapa.style.visibility = 'hidden'; } }); } }
@@ -37,16 +39,27 @@ para.addEventListener('input', rotula);
 /* ---------- Pedido ---------- */
 $('[data-anade]').addEventListener('click', () => {
   const f = faltan(c); if (f) { hecho.textContent = `Antes, llena la caja: ${f === 1 ? 'falta 1 cookie' : `faltan ${f} cookies`}.`; return; }
-  pedido.push({ n: c.length, que: resumen(c), para: para.value.trim(), precio: tamanos[c.length] }); lista(); hecho.innerHTML = 'Añadida. Monta otra o <a href="#pide">termina el encargo</a>.'; para.value = ''; cierra(false); c = Array(c.length).fill(null); pinta(true);
+  if (pedido.length > 19) { hecho.textContent = 'Para más de veinte cajas, mejor llámanos.'; return; }
+  pedido.push({ caja: [...c], para: para.value.trim() }); lista(); hecho.textContent = 'Añadida. Ya puedes montar otra.'; para.value = ''; cierra(false); c = Array(c.length).fill(null); pinta(true);
 });
 function lista() {
-  const u = $('.pedido'); u.replaceChildren(...pedido.map((p, i) => { const li = document.createElement('li'); for (const [t, x] of [['b', `Caja de ${p.n}`], ['span', euros(p.precio)], ['span', p.que + (p.para ? `. En la tapa: ${p.para}` : '')]]) { const e = document.createElement(t); e.textContent = x; li.append(e); } li.lastChild.style.gridColumn = '1 / -1'; const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Quitar esta caja'; b.addEventListener('click', () => { pedido.splice(i, 1); lista(); ($('.pedido button') || $('#pedir').elements.dia).focus(); }); li.append(b); return li; }));
-  const t = pedido.reduce((s, p) => s + p.precio, 0), li = document.createElement('li'); if (pedido.length) { li.className = 't'; li.innerHTML = `<span>Total</span><span>${euros(t)}</span>`; } else { li.className = 'nada'; li.innerHTML = 'Todavía no hay ninguna caja. <a href="#caja">Monta la primera</a>.'; } u.append(li);
-  $('[data-extra]').value = pedido.length ? pedido.map((p) => `Caja de ${p.n} (${p.que})${p.para ? `, tapa: ${p.para}` : ''}`).join('; ') + `. ${euros(t)}` : '';
+  const u = $('.pedido'), t = total(pedido), nodo = (e, x) => Object.assign(document.createElement(e), { textContent: x });
+  u.replaceChildren(...pedido.map((p, i) => {
+    const li = document.createElement('li'), d = nodo('span', resumen(p.caja) + (p.para ? `. En la tapa: ${p.para}` : '')), b = nodo('button', 'Quitar esta caja'); d.className = 'que'; b.type = 'button'; b.setAttribute('aria-label', `Quitar la caja ${i + 1}, de ${p.caja.length}`);
+    b.addEventListener('click', () => { pedido.splice(i, 1); lista(); ($('.pedido button') || $('#pedir').elements.dia).focus({ preventScroll: true }); });
+    li.append(nodo('b', `Caja de ${p.caja.length}`), nodo('span', euros(tamanos[p.caja.length])), d, b); return li;
+  }));
+  const li = document.createElement('li'); if (pedido.length) { li.className = 't'; li.append(nodo('span', 'Total'), nodo('span', euros(t))); } else { li.className = 'nada'; li.innerHTML = 'Todavía no hay ninguna caja. <a href="#caja">Monta la primera</a>.'; } u.append(li);
+  $('[data-extra]').value = pedido.length ? pedido.map((p) => `Caja de ${p.caja.length}: ${resumen(p.caja)}${p.para ? `. Tapa: ${p.para}` : ''}`).join('\n') + `\nTotal: ${euros(t)}` : '';
+  barra(pedido.length, euros(t)); mem.pon({ caja: c, para: para.value, pedido });
 }
-const f = $('#pedir'); f.elements.dia.replaceChildren(new Option('Elige un día', ''), ...dias(JSON.parse($('[data-horario]').dataset.horario)).map((d) => new Option(d.nombre)));
-f.comprueba = () => pedido.length ? {} : { dia: 'Antes, monta una caja y añádela al pedido.' };
-pinta();
+const f = $('#pedir'), horario = JSON.parse($('[data-horario]').dataset.horario); let libres = [];
+// Se recalcula: a las 18:00 se cierra el encargo para el día siguiente y la página puede seguir abierta.
+function abre() { const sel = f.elements.dia, antes = sel.value; libres = dias(horario).map((d) => d.nombre); if (sel.options[1]?.value === libres[0]) return; sel.replaceChildren(new Option('Elige un día', ''), ...libres.map((d) => new Option(d))); if (libres.includes(antes)) sel.value = antes; }
+abre(); setInterval(abre, 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) abre(); });
+f.comprueba = (v) => { abre(); if (!pedido.length) return { general: { texto: 'Aún no has añadido ninguna caja.', enlace: '#caja', rotulo: 'Montar una caja' } }; return v.dia && !libres.includes(v.dia) ? { dia: 'Ese día ya no da tiempo. Elige otro.' } : {}; };
+f.addEventListener('enviado', () => { pedido = []; hecho.textContent = ''; lista(); });
+para.value = guardado?.para || ''; pinta(); lista(); quizaCierra(600);
 
 /* ---------- Cookies que ruedan con el scroll ---------- */
 listo.then((m) => {

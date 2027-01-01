@@ -1,0 +1,12 @@
+@layer base {
+  .tienda-cab p { margin-top: 18px; max-width: 34em; font-size: 1.15em; }
+  .productos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 44px clamp(18px, 3vw, 44px); margin-top: clamp(32px, 5vw, 64px); }
+  .producto { display: flex; flex-direction: column; gap: 14px; } .producto > img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radio, 0); }
+  .producto-tx { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: baseline; border-top: 2px solid; padding-top: 14px; } .producto > img + .producto-tx { border: 0; padding: 0; } .producto h3 { font-size: 1.35rem; } .producto-tx b { font-size: 1.2rem; } .producto-tx p { grid-column: 1 / -1; }
+  .producto-op { display: grid; gap: 6px; font-weight: 600; } .producto-op select { min-height: 48px; padding: 9px 12px; border: 1.5px solid var(--linea, currentColor); border-radius: var(--radio, 0); background: transparent; font-size: max(16px, 1em); font-weight: 400; }
+  .producto-pie { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 18px; margin-top: auto; } .producto-pie .boton { min-height: 48px; padding: 10px 24px; }
+  .tienda-pedido { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 36px clamp(28px, 6vw, 100px); margin-top: clamp(64px, 9vw, 130px); align-items: start; }
+  .cesta { margin-top: 24px; } .cesta li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--linea, currentColor); } .cesta li > :first-child { flex: 1; } .cesta .total { font-size: 1.4rem; font-weight: 700; border: 0; }
+  .cesta div { display: flex; align-items: center; } .cesta div span { min-width: 2em; text-align: center; font-weight: 600; } .cesta button { width: 44px; height: 44px; border: 1.5px solid var(--linea, currentColor); background: none; border-radius: var(--radio, 0); font-size: 1.25rem; line-height: 1; } .cesta button:disabled { opacity: .4; }
+  @media (max-width: 860px) { .tienda-pedido { grid-template-columns: minmax(0, 1fr); } }
+}

@@ -11,8 +11,16 @@ export const moliendas = ['En grano', 'Para italiana', 'Para filtro', 'Para espr
 export const bolsa = { nombre: 'Bolsa de 250 g', precio: 11.5 };
 export const cafeDe = (l) => cafes.reduce((a, b) => (Math.abs(b.leche - l) < Math.abs(a.leche - l) ? b : a));
 export const precioDe = (l, tipo) => { const c = cafeDe(l); return Math.round((c.precio + (c.leche ? leches.find((x) => x.nombre === tipo).mas : 0)) * 100) / 100; };
+// Cada línea del pedido es una clave: 'cafe|cortado|De avena' o 'bolsa|En grano'. El precio se calcula siempre aquí.
+export function linea(k) {
+  const [tipo, a, b] = k.split('|');
+  if (tipo === 'bolsa') return moliendas.includes(a) ? { nombre: `${bolsa.nombre}, ${a.toLowerCase()}`, precio: bolsa.precio } : null;
+  const c = tipo === 'cafe' && cafes.find((x) => x.id === a); if (!c || (c.leche ? !leches.some((l) => l.nombre === b) : b)) return null;
+  return { nombre: c.leche ? `${c.nombre}, leche ${b.toLowerCase()}` : c.nombre, precio: precioDe(c.leche, c.leche ? b : 'Entera') };
+}
+export const limpia = (p) => Object.fromEntries(Object.entries(p || {}).filter(([k, n]) => linea(k) && Number.isInteger(n) && n > 0 && n <= 20));
 export const euros = (n) => n.toFixed(2).replace('.', ',') + ' €';
-export const suma = (l) => l.reduce((s, x) => s + Math.round(x.precio * 100) * x.n, 0) / 100;
+export const suma = (p) => Object.entries(p).reduce((s, [k, n]) => s + Math.round(linea(k).precio * 100) * n, 0) / 100;
 const hora = (m) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
 const sumaDias = (iso, n) => new Date(Date.parse(iso + 'T12:00:00Z') + n * 864e5).toISOString().slice(0, 10);
 // Cada diez minutos desde dentro de diez, hasta un cuarto de hora antes de cerrar. Si hoy no queda hueco, el siguiente día abierto.

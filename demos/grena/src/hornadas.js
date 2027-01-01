@@ -34,5 +34,6 @@ export function horasDeRecogida(h, iso, cesta) {
   for (const id of Object.keys(cesta)) { const s = salidas.find((x) => x.panes.some((p) => p.id === id)); if (!s) return []; desde = Math.max(desde, s.m); }
   return tramosDe(h, iso).flatMap((t) => { const v = []; for (let m = Math.ceil(Math.max(t.abre, desde) / 30) * 30; m <= t.cierra - 30; m += 30) v.push(hora(m)); return v; });
 }
-export const euros = (n) => n.toLocaleString('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €';
+export const euros = (n) => n.toFixed(2).replace('.', ',') + ' €';
+export const limpia = (c) => Object.fromEntries(Object.entries(c || {}).filter(([id, n]) => panes.some((p) => p.id === id) && Number.isInteger(n) && n > 0 && n <= 20));
 export const total = (c) => Object.entries(c).reduce((s, [id, n]) => s + Math.round(panes.find((p) => p.id === id).precio * 100) * n, 0) / 100;

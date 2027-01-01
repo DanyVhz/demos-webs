@@ -1,0 +1,30 @@
+---
+// Tienda sencilla: catálogo, cesta y pedido. Todo sale de contenido.js → tienda.
+import { Image } from 'astro:assets';
+import './tienda.css';
+import Formulario from './Formulario.astro';
+import negocio from '../negocio.js';
+import { euros, pagos } from './tienda.js';
+const { tienda: t } = Astro.props, { recogida, envio } = t.entrega || {};
+const campos = [
+  ...(recogida && envio ? [{ id: 'entrega', etiqueta: 'Cómo lo quieres', tipo: 'select', opciones: [recogida, envio.texto], obligatorio: true }] : []),
+  ...(envio ? [{ id: 'direccion', etiqueta: 'Calle, número y piso', tipo: 'text', autocomplete: 'street-address', obligatorio: !recogida, ancho: 'envio' }, { id: 'cp', etiqueta: 'Código postal y ciudad', tipo: 'text', autocomplete: 'postal-code', obligatorio: !recogida, ancho: 'envio' }] : []),
+  ...(t.pago?.length ? [{ id: 'pago', etiqueta: 'Cómo pagas', tipo: 'select', opciones: pagos({ pago: t.pago.map((p) => p.texto || p) }), obligatorio: true }] : []),
+  { id: 'nombre', etiqueta: 'Nombre', tipo: 'text', autocomplete: 'name', obligatorio: true },
+  { id: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', autocomplete: 'tel', obligatorio: true },
+  { id: 'nota', etiqueta: 'Algo que debamos saber', tipo: 'textarea', filas: 2 },
+];
+const datos = { productos: t.productos.map(({ id, nombre, precio, opciones, quedan }) => ({ id, nombre, precio, opciones, quedan })), entrega: t.entrega, pago: t.pago, minimo: t.minimo || 0 };
+---
+<section id="tienda" class="tienda" data-tienda={JSON.stringify(datos)}><div class="ancho">
+  <div class="tienda-cab"><h2>{t.titulo}</h2>{t.texto && <p>{t.texto}</p>}</div>
+  <ul class="productos">{t.productos.map((p) => <li class="producto" data-producto={p.id}>
+    {p.foto && <Image src={p.foto} alt={p.alt || ''} widths={[360, 640, 960]} sizes="(max-width: 700px) 92vw, 33vw" />}
+    <div class="producto-tx"><h3>{p.nombre}</h3><b>{euros(p.precio)}</b>{p.detalle && <p>{p.detalle}</p>}</div>
+    {p.opciones && <label class="producto-op">{p.opciones.nombre}<select data-opcion>{p.opciones.valores.map((v) => <option>{v}</option>)}</select></label>}
+    <div class="producto-pie"><button class="boton" type="button" data-mete disabled={p.quedan === 0}>{p.quedan === 0 ? 'Agotado' : 'Añadir'}</button><span role="status" data-estado>{p.quedan > 0 && p.quedan < 4 ? (p.quedan === 1 ? 'Queda 1' : `Quedan ${p.quedan}`) : ''}</span></div>
+  </li>)}</ul>
+  <div class="tienda-pedido" id="pedido"><div><h2>Tu pedido</h2><ul class="cesta" aria-live="polite"><li>Todavía está vacío.</li></ul></div>
+    <Formulario id="pedido-form" campos={campos} boton={t.boton || 'Hacer pedido'} asunto={`Pedido desde la web de ${negocio.nombre}`}><input type="hidden" data-extra="Pedido" /></Formulario></div>
+</div></section>
+<script>import './tienda-ui.js';</script>

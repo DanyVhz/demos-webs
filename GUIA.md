@@ -52,6 +52,30 @@ En `negocio.js`, `formulario.destino`:
 
 Si preguntas por molestias, alergias o lesiones, pon `salud: true`. Son datos de salud y necesitan permiso expreso.
 
+## Vender desde la web
+
+La plantilla trae una tienda. Está en `src/contenido.js`, en `tienda`:
+
+```js
+import flexo from './img/flexo.jpg';
+// …
+productos: [
+  { id: 'flexo', nombre: 'Flexo de brazo', detalle: 'Cable nuevo', precio: 48, foto: flexo, alt: 'Flexo negro', opciones: { nombre: 'Color', valores: ['Negro', 'Verde'] }, quedan: 3 },
+],
+entrega: { recogida: 'Recoger en el taller', envio: { texto: 'Envío a domicilio', precio: 7.5, gratisDesde: 120 } },
+minimo: 0,
+pago: [{ texto: 'Tarjeta al recoger', solo: 'recogida' }, 'Bizum'],
+```
+
+- El precio es un número con punto: `12.5`. `quedan: 0` lo marca como agotado.
+- El pedido llega por donde diga `formulario.destino`: WhatsApp o correo.
+- La cesta se guarda un día en el navegador del visitante. No usa cookies.
+- `quedan` no se descuenta solo. Cámbialo y vuelve a publicar cuando vendas.
+- Si el negocio no vende, borra `tienda` y la sección desaparece.
+- Vender a distancia en España obliga a informar de precios con IVA, envío, devoluciones y desistimiento. Que el cliente lo confirme con su asesoría antes de publicar.
+
+**Cobrar con tarjeta en la web** necesita una pasarela (Stripe, Redsys…) y un servidor pequeño que calcule el total. El kit no lo trae. Para empezar, puedes confirmar por WhatsApp y cobrar por Bizum o al recoger.
+
 ## 5. Revisar
 
 ```bash
@@ -102,7 +126,7 @@ Sustituye los archivos del núcleo en ese proyecto, así que no los personalices
 
 ## Lo que no hace este kit
 
-- No cobra, no gestiona pedidos y no tiene panel para que el cliente edite.
+- No cobra con tarjeta, no descuenta existencias y no tiene panel para que el cliente edite.
 - Las horas libres de Púa son de ejemplo. Para reservas reales hay que conectar `src/agenda.js` con el programa de citas del negocio.
 - Los textos legales son un punto de partida, no asesoría. Que los revise un profesional, sobre todo en salud.
 - Los textos médicos de Bisagra son de muestra. Los tiene que validar el fisioterapeuta.
