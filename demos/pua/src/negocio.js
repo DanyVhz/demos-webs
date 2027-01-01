@@ -4,7 +4,7 @@ export default {
   nombre: 'Barbería Púa', tipo: 'HairSalon',
   lema: 'Cada púa del peine es una hora',
   descripcion: 'Barbería de concepto. La agenda es un peine: cada púa es una hora libre y las rotas ya están cogidas. Elige servicio, púa y pide cita.',
-  url: 'https://danyvhz.github.io/pua',
+  url: 'https://danyvhz.github.io/demos-webs/pua',
   telefono: '+34 600 000 000', whatsapp: '', correo: 'hola@ejemplo.com',
   direccion: { calle: 'Calle Inventada, 21', cp: '28000', ciudad: 'Madrid', provincia: 'Madrid', pais: 'ES', lat: null, lng: null, mapa: '', llegar: '' },
   horario: {

@@ -1,0 +1,56 @@
+---
+// Textos legales base para una web informativa española, sin cookies ni analítica.
+// Son un borrador: hay que revisarlos con el cliente o con su asesoría antes de publicar.
+import negocio from '../negocio.js';
+const { pagina } = Astro.props;
+const { legal: l, formulario: f } = negocio;
+const falta = (v, que) => v || `[PENDIENTE: ${que}]`;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="ancho legal">
+  {pagina === 'aviso' && <Fragment>
+    <h1>Aviso legal</h1>
+    <h2>Quién está detrás de esta web</h2>
+    <ul>
+      <li>Titular: {falta(l.titular, 'nombre o razón social')}</li>
+      <li>NIF: {falta(l.nif, 'NIF')}</li>
+      <li>Domicilio: {falta(l.domicilio, 'domicilio')}</li>
+      <li>Correo: <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a></li>
+      <li>Teléfono: {negocio.telefono}</li>
+      {l.registro && <li>Datos registrales: {l.registro}</li>}
+    </ul>
+    <h2>Uso de la web</h2>
+    <p>Esta web informa sobre {negocio.nombre} y permite ponerse en contacto. Los precios y horarios pueden cambiar. Si algo no coincide, vale lo que te confirmemos directamente.</p>
+    <h2>Contenidos</h2>
+    <p>Los textos, las imágenes y el diseño pertenecen al titular o se usan con permiso. Para reutilizarlos, pide autorización.</p>
+    <h2>Enlaces a otras webs</h2>
+    <p>Algunos enlaces llevan a servicios de otras empresas, como mapas o redes sociales. Cada uno tiene sus propias condiciones.</p>
+    <h2>Ley aplicable</h2>
+    <p>Se aplica la ley española.</p>
+  </Fragment>}
+  {pagina === 'privacidad' && <Fragment>
+    <h1>Política de privacidad</h1>
+    <h2>Responsable de tus datos</h2>
+    <p>{falta(l.titular, 'titular')}, con NIF {falta(l.nif, 'NIF')} y domicilio en {falta(l.domicilio, 'domicilio')}. Puedes escribir a <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a>.</p>
+    <h2>Qué datos tratamos y para qué</h2>
+    <p>Los que escribes en el formulario: los usamos para responderte y, si procede, gestionar tu cita, reserva o encargo. No los usamos para enviarte publicidad.</p>
+    <h2>Por qué podemos hacerlo</h2>
+    <p>Porque nos lo pides tú al contactar, o porque hace falta para preparar o cumplir un encargo.</p>
+    {f.salud && <p>Lo que cuentes sobre tu salud es un dato especialmente protegido. Solo lo usamos si marcas la casilla de permiso, y puedes retirarlo cuando quieras.</p>}
+    <h2>Quién más los recibe</h2>
+    {f.destino === 'whatsapp' && <p>El formulario prepara un mensaje que envías desde tu WhatsApp. Ese envío pasa por WhatsApp, con sus propias condiciones.</p>}
+    {f.destino === 'servicio' && <p>El formulario se envía a través de {falta(f.proveedor, 'servicio de formularios')}, que lo procesa por encargo nuestro.</p>}
+    {f.destino === 'demo' && <p>Este formulario es una demostración: no envía ni guarda datos.</p>}
+    <p>La web está alojada en {falta(l.alojamiento, 'empresa de alojamiento')}. No cedemos tus datos a nadie más, salvo obligación legal.</p>
+    <h2>Cuánto tiempo los guardamos</h2>
+    <p>El necesario para atenderte y cumplir las obligaciones legales que correspondan.</p>
+    <h2>Tus derechos</h2>
+    <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad escribiendo a <a href={`mailto:${negocio.correo}`}>{negocio.correo}</a>. Si crees que no los hemos respetado, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+  </Fragment>}
+  {pagina === 'cookies' && <Fragment>
+    <h1>Cookies</h1>
+    <p>Esta web no usa cookies propias ni de terceros, ni mide tu visita. Por eso no te enseña un aviso al entrar.</p>
+    <p>Los enlaces a mapas, WhatsApp o redes sociales abren servicios de otras empresas, que sí pueden usar cookies.</p>
+  </Fragment>}
+  <p style="margin-top:3em"><a href={`${base}/`}>Volver a la portada</a></p>
+</div>

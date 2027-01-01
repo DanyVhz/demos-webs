@@ -106,3 +106,5 @@ Sustituye los archivos del núcleo en ese proyecto, así que no los personalices
 - Las horas libres de Púa son de ejemplo. Para reservas reales hay que conectar `src/agenda.js` con el programa de citas del negocio.
 - Los textos legales son un punto de partida, no asesoría. Que los revise un profesional, sobre todo en salud.
 - Los textos médicos de Bisagra son de muestra. Los tiene que validar el fisioterapeuta.
+- Los alérgenos y los precios de Greña, Remolino y Pepita son de muestra. En un negocio real los da el cliente por escrito, producto a producto.
+- Las fotos de Greña y Remolino están hechas con IA. Sirven para la demo: la web de un cliente lleva fotos de lo que vende de verdad.

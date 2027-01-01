@@ -1,0 +1,51 @@
+---
+import { Image } from 'astro:assets';
+import Pagina from '../Pagina.astro';
+import Formulario from '../nucleo/Formulario.astro';
+import negocio from '../negocio.js';
+import { agrupado } from '../nucleo/horario.js';
+import { panes, euros } from '../hornadas.js';
+const fotos = import.meta.glob('../img/*.jpg', { eager: true, import: 'default' });
+const foto = (n) => fotos[`../img/${n}.jpg`];
+const alt = { hogaza: 'Hogaza con la corteza abierta y enharinada', barra: 'Barra de pan rústica con espigas de trigo', avena: 'Pan redondo cubierto de copos de avena', cruasan: 'Cruasán dorado con las capas de hojaldre marcadas' };
+const titulo = ['Hoy ha', 'subido', 'bien']; let n = 0;
+const campos = [
+  { id: 'dia', etiqueta: 'Qué día lo recoges', tipo: 'select', opciones: [], obligatorio: true, ancho: 'medio' },
+  { id: 'hora', etiqueta: 'A qué hora', tipo: 'select', opciones: [], obligatorio: true, ancho: 'medio' },
+  { id: 'nombre', etiqueta: 'A nombre de', tipo: 'text', autocomplete: 'name', obligatorio: true, ancho: 'medio' },
+  { id: 'telefono', etiqueta: 'Teléfono', tipo: 'tel', autocomplete: 'tel', obligatorio: true, ancho: 'medio' },
+];
+---
+<Pagina portada titulo={`${negocio.nombre}. ${negocio.lema}`}>
+  <section class="portada">
+    <div class="foto"><Image src={foto('portada')} alt="Hogaza recién hecha, cruasanes y barras sobre una mesa de madera con harina" widths={[700, 1100, 1672]} sizes="100vw" loading="eager" fetchpriority="high" /></div>
+    <div class="ancho"><h1 aria-label="Hoy ha subido bien">{titulo.map((l) => <span aria-hidden="true">{[...l].map((c) => <i style={`--i:${n++}`}>{c === ' ' ? '\u00a0' : c}</i>)}</span>)}</h1>
+      <p class="di">Pan de masa madre, amasado por la tarde y horneado de madrugada.</p>
+      <p class="ir"><a class="boton" href="#encargo">Encargar pan</a><span class="prox" data-prox></span></p></div>
+  </section>
+
+  <section class="corte quieto" aria-labelledby="t-corte"><div class="escena">
+    <figure><Image src={foto('hogaza')} alt="Hogaza entera, con los cortes abiertos en la corteza" widths={[800, 1300, 1900]} sizes="100vw" /></figure>
+    <figure class="dentro"><Image src={foto('partida')} alt="La hogaza partida, con la miga llena de burbujas" widths={[800, 1300, 1800]} sizes="100vw" /></figure>
+    <svg class="filo" aria-hidden="true"><path /></svg>
+    <div class="dice"><h2 id="t-corte">La greña</h2><p>Es el corte que se le hace a la masa antes de meterla en el horno. Por ahí se abre al crecer.</p><p>Si abre bien, la miga de dentro está bien.</p></div>
+  </div></section>
+
+  <section class="horno" id="horno"><div class="ancho"><div class="hoy"><h2>Del horno</h2><p data-dia></p></div><ol data-hornadas>{[...new Set(panes.flatMap((p) => p.sale))].sort((a, b) => parseFloat(a.replace(':', '.')) - parseFloat(b.replace(':', '.'))).map((h) => <li><b>{h}</b><span>{panes.filter((p) => p.sale.includes(h)).map((p) => p.nombre).join(' y ')}</span></li>)}</ol></div></section>
+
+  <section class="encargo" id="encargo"><div class="ancho">
+    <h2>Encárgalo</h2><p class="sub">Hasta las 19:00 puedes pedir el pan de mañana. Lo pagas al recogerlo.</p>
+    <ul class="panes">{panes.map((p) => <li class="pan" data-pan={p.id}><Image src={foto(p.id)} alt={alt[p.id]} widths={[500, 900, 1300]} sizes="(max-width: 800px) 94vw, 56vw" />
+      <div class="nom"><h3>{p.nombre}</h3><span class="pr">{euros(p.precio)}</span><p>{p.texto}</p><p><small>{p.peso[0].toUpperCase() + p.peso.slice(1)}. Lleva {p.alergenos}.</small></p>
+        <div class="cuantos" role="group" aria-label={p.nombre}><button type="button" data-d="-1" aria-label={`Quitar ${p.nombre}`} disabled>−</button><output>0</output><button type="button" data-d="1" aria-label={`Añadir ${p.nombre}`}>+</button></div></div></li>)}</ul>
+    <div class="cierra"><div><h3>Tu encargo</h3><ul class="lista" aria-live="polite"><li>Todavía no has elegido pan.</li></ul></div>
+      <Formulario id="encargar" campos={campos} boton="Encargar" asunto="Encargo para Panadería Greña"><input type="hidden" data-extra="Encargo" /></Formulario></div>
+  </div></section>
+
+  <section class="visita" id="visita"><div class="ancho">
+    <div><h2>Ven con hambre</h2><p class="ya" data-horario={JSON.stringify(negocio.horario)}></p></div>
+    <div><h3>Horario</h3><dl>{agrupado(negocio.horario.semana).map((g) => <Fragment><dt>{g.dias}</dt><dd>{g.tramos.length ? g.tramos.map((t, i) => <Fragment>{i > 0 && <br />}{t}</Fragment>) : 'Cerrado'}</dd></Fragment>)}</dl></div>
+    <div><h3>Dirección</h3><p>{negocio.direccion.calle}<br />{negocio.direccion.cp} {negocio.direccion.ciudad}</p><p style="margin-top:14px"><a href="tel:+34600000000">{negocio.telefono}</a></p></div>
+  </div></section>
+</Pagina>
+<script>import '../nucleo/movimiento.js'; import '../nucleo/horario.js'; import '../pan.js';</script>

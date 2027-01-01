@@ -6,7 +6,7 @@ export default {
   tipo: 'Restaurant',
   lema: 'Pide en el mantel y reserva mesa',
   descripcion: 'Taberna de concepto. Elige tus platos, mira cómo el camarero apunta la comanda en el mantel de papel y reserva mesa con ella.',
-  url: 'https://danyvhz.github.io/quisquilla',
+  url: 'https://danyvhz.github.io/demos-webs/quisquilla',
   telefono: '+34 600 000 000', whatsapp: '', correo: 'hola@ejemplo.com',
   direccion: { calle: 'Calle Inventada, 9', cp: '28000', ciudad: 'Madrid', provincia: 'Madrid', pais: 'ES', lat: null, lng: null, mapa: '', llegar: '' },
   horario: {

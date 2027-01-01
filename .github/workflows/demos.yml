@@ -1,4 +1,4 @@
-# Publica las tres demos en GitHub Pages.
+# Publica las demos en GitHub Pages.
 # Actívalo una vez: Settings → Pages → Source: GitHub Actions.
 name: Publicar demos
 on:
